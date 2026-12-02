@@ -283,12 +283,7 @@ body[data-view] main{position:relative}
 </aside>
 
 <div class="welcome" id="login" hidden style="z-index:60" role="dialog" aria-modal="true" aria-labelledby="lT">
- <h1 id="lT">Kanethi</h1><p>Type your secret code to open your food diary. You only need to do this once on each phone.</p>
- <form id="loginForm" style="display:flex;flex-direction:column;gap:10px;width:min(340px,100%)">
-  <input class="f" id="loginCode" type="password" required placeholder="Secret code" autocomplete="current-password" style="border-radius:999px;text-align:center">
-  <button class="pri" type="submit" style="background:#fff;color:#0b2f36">Open Kanethi</button>
-  <p class="note" id="loginMsg" style="color:#fff;min-height:1.5em"></p>
- </form>
+ <h1 id="lT">Kanethi</h1><p>Connecting…</p>
 </div>
 <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wT">
  <h1 id="wT">Kanethi</h1><p>Who's here?</p>
@@ -531,7 +526,7 @@ function memView(){
  :`<div class="empty">No memories yet. When you go somewhere, tap “We went!” and it shows up here.</div>`}</main>`}
 const TITLES={home:"Kanethi",want:"Want to try",been:"Been there",mem:"Memories",avail:"Available",closed:"Closed down",spin:"Spin the food"};
 function renderNav(){const st=stats();
- $("navList").innerHTML=[["home","Home",""],["want","Want to try",st.want.length],["been","Been there",st.been.length],["mem","Memories",st.vs.length],["spin","Spin the food",""],["avail","Available",avList().length],["closed","Closed down",AV.filter(avClosed).length+S.places.filter(pClosed).length],["map","Map",""],["theme","Theme",""],["fb","Send feedback",""],["signout","Lock this phone",""]]
+ $("navList").innerHTML=[["home","Home",""],["want","Want to try",st.want.length],["been","Been there",st.been.length],["mem","Memories",st.vs.length],["spin","Spin the food",""],["avail","Available",avList().length],["closed","Closed down",AV.filter(avClosed).length+S.places.filter(pClosed).length],["map","Map",""],["theme","Theme",""],["fb","Send feedback",""]]
   .map(([k,l,n])=>`<button class="nav" data-nav="${k}" aria-current="${S.view===k}">${l}${n!==""?`<span>${n}</span>`:""}</button>`).join("")+`<div style="margin-top:18px;padding:12px 14px;border-top:1.5px solid var(--line)"><div class="meta">Using this phone as</div><b>${S.who?esc(S.names[S.who]):"—"}</b><br><button class="ghost" data-switchwho style="padding:0">Switch person</button></div>`}
 function render(){const keep=$("warn")?.innerHTML||"";
  document.body.dataset.view=S.view;$("view").innerHTML=S.view==="home"?home():S.view==="mem"?memView():S.view==="avail"?availView():S.view==="closed"?closedView():S.view==="spin"?spinView():listView(S.view);

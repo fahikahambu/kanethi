@@ -34,19 +34,8 @@
  let authed=null;
  const whenAuthed=new Promise(res=>{authed=res});
  window.claude={use:async name=>{if(!sb)return null;await whenAuthed;return name==="db"?db:name==="assets"?assets:null}};
- // ---------- secret-code gate (no email sign-in) ----------
- // Each phone gets a silent anonymous session; typing the shared code once adds it to the members list.
- const isMember=async()=>{const{data,error}=await sb.rpc("kanethi_is_member");return !error&&data===true};
- function gate(){const g=document.getElementById("login");if(!sb){g.querySelector("p").textContent="Kanethi isn't connected to its database yet.";g.hidden=false;return}
-  sb.auth.getSession().then(async({data})=>{if(data.session&&await isMember())ok();else g.hidden=false})}
- let done=false;function ok(){if(done)return;done=true;document.getElementById("login").hidden=true;authed()}
- document.addEventListener("DOMContentLoaded",()=>{gate();
-  document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const code=document.getElementById("loginCode").value.trim();const msg=document.getElementById("loginMsg");
-   msg.textContent="Checking…";
-   let{data:{session}}=await sb.auth.getSession();
-   if(!session){const r=await sb.auth.signInAnonymously();if(r.error){msg.textContent="Couldn't connect: "+r.error.message;return}}
-   const{data,error}=await sb.rpc("kanethi_join",{code});
-   if(error){msg.textContent="Couldn't check the code: "+error.message;return}
-   if(data===true){msg.textContent="";ok()}else{msg.textContent="That code isn't right. Try again.";document.getElementById("loginCode").select()}})});
+ // ---------- open access: no sign-in ----------
+ function gate(){const g=document.getElementById("login");if(!sb){g.querySelector("p").textContent="Kanethi isn't connected to its database yet.";g.hidden=false;return}authed()}
+ document.addEventListener("DOMContentLoaded",gate);
  window.KANETHI_SIGNOUT=async()=>{if(sb){await sb.auth.signOut();location.reload()}};
 })();
