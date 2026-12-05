@@ -306,7 +306,7 @@ body[data-view] main{position:relative}
 .ctitle h3{margin:0}
 .gear{flex:0 0 auto;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:transparent;color:var(--soft);display:inline-grid;place-items:center;box-shadow:none;border:0}
 .gear:hover,.gear:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
-.stlbl{font-size:12px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;line-height:1.3}
+.stlbl{white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;line-height:1.3}
 .stlbl.yes{background:color-mix(in srgb,var(--been) 16%,transparent);color:var(--been)}
 .stlbl.no{background:color-mix(in srgb,var(--soft) 13%,transparent);color:var(--soft)}
 /* review dialog */
@@ -359,6 +359,20 @@ body[data-view] main{position:relative}
 #dHist[open] .stag{opacity:0;animation:stagIn .4s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.1s + var(--i)*.06s)}
 @media(max-width:420px){.hpair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#dHist[open],#dHist.out,#dHist[open] .stag,.vth img{animation:none!important;opacity:1}}
+
+#mapPop .shd{display:flex;gap:10px;align-items:center;padding-right:40px}
+#mapPop .shd .bdg{width:44px;height:44px;border-radius:14px}
+#mapPop .ctitle{gap:2px}
+#mapPop .pname{padding:2px 6px!important}
+#mapPop .pname h3{font-size:20px;line-height:1.15}
+#mapPop .pmore{font-size:12px}
+.stlbl.av{background:color-mix(in srgb,var(--soft) 12%,transparent);color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.stlbl .dot{width:8px;height:8px}
+.stags span{font-size:12px;padding:2px 9px}
+.sstars{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.sacts{gap:8px}.sacts button{min-height:40px;padding:0 16px;font-size:15px}
+#mapPop{gap:10px}
+.igear{position:absolute;top:14px;right:62px;background:color-mix(in srgb,#fff 70%,transparent);color:#1d1d2b;width:40px;height:40px;min-height:40px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;1,9..144,400&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>/* shared preview tweaks (all layouts) */
@@ -898,6 +912,7 @@ function home(){const st=stats();const eg=S.places[0]?.name;
    <div><h2 class="sect">Top rated</h2>${st.top.length?`<div class="rowlist">${st.top.map(({p,s},i)=>`<button class="ri" data-onmap="${esc(p.id)}"><b style="font:800 22px Gabarito;color:var(--coral)">${i+1}</b><span class="grow">${esc(p.name)}<small>${esc(p.area||"")}</small></span><span class="stars">${s.toFixed(1)}★</span></button>`).join("")}</div>`:`<div class="empty">Rate a few places and your favourites show up here.</div>`}</div>
    <div><h2 class="sect">Lately</h2>${st.recent.length?`<div class="rowlist">${st.recent.map(({p,v})=>`<button class="ri" data-memof="${esc(p.id)}"><span class="grow">${esc(p.name)}<small>${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</small></span><span class="stars">${stars(Math.round(avg([v.r?.a,v.r?.b].filter(Boolean))))}</span></button>`).join("")}</div>`:`<div class="empty">Your recent dates out show up here.</div>`}</div>
   </div></main>`}
+const GEARSVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 function cardHead(p,label){return `<div class="chead">${badge(p.name,null,1)}<div class="ctitle"><h3>${esc(p.name)}</h3>${label}</div><button type="button" class="gear" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`}
 function wantCard(p){return `<article class="card">
  ${cardHead(p,`<span class="stlbl no">Not been yet</span>`)}<div class="meta">${esc(p.area||"Somewhere in the Maldives")}</div>
@@ -1334,14 +1349,16 @@ function renderSheet(){const el=$("mapPop");if(!S.sel||S.placing){el.hidden=true
  if(S.sel==="near"&&S.near){el.hidden=false;el.innerHTML=nearSheet();return}
  if(S.sel==="trail"&&S.trail){el.hidden=false;el.innerHTML=trailSheet();return}
  if(String(S.sel).startsWith("av")){const a=AV[+S.sel.slice(2)];if(!a){el.hidden=true;return}el.hidden=false;const ar=AREAS[hitArea(a.x,a.y)]||"";
-  el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${AVC[a.t]}"></i> ${TYPE[a.t]} · Places${ar?" · "+esc(ar):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(a.name,a.t,1)}<button type="button" class="pname" data-info="av${a.i}" aria-label="Open details for ${esc(a.name)}"><h3>${esc(a.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div>${a.desc?`<p style="margin:0;font-size:15px">${esc(a.desc)}</p>`:""}${a.approx?`<p class="note">We don't know exactly where this is yet. Add it to your wishlist and use Edit to drop a pin.</p>`:""}${hoursHtml(a)}
-  <div class="acts"><button class="pri revbtn" data-review="av${a.i}">★ Review</button><button class="sec" data-want="${a.i}">+ Wishlist</button>${a.approx?"":`<button class="sec" data-near="av${a.i}">Nearby</button>`}<button class="sec" data-move="av|${a.i}">Move</button>${a.isMoved?`<button class="ghost" data-unmove="${a.i}">Reset spot</button>`:""}${dirLink(a.name,ar)}${menuBtn(a.name,ar,a.menu)}<button class="closebtn" data-closed="av|${a.i}">Closed down?</button><button class="ghost" data-fbplace="${esc(a.name)}">Report a problem</button></div>`;return}
+  el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="shd">${badge(a.name,a.t,1)}<div class="ctitle"><span class="stlbl av"><i class="dot" style="background:${AVC[a.t]}"></i>${TYPE[a.t]}${ar?" · "+esc(ar):""}</span><button type="button" class="pname" data-info="av${a.i}" aria-label="Open details for ${esc(a.name)}"><h3>${esc(a.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div></div>${a.c?`<div class="tags stags">${a.c.split(";").filter(Boolean).slice(0,4).map(c=>`<span>${esc(cuiLabel(c))}</span>`).join("")}</div>`:""}
+  <div class="acts sacts"><button class="pri revbtn" data-review="av${a.i}">★ Review</button><button class="sec" data-want="${a.i}">+ Wishlist</button><button class="closebtn" data-closed="av|${a.i}">Closed down?</button></div>`;return}
  const p=S.places.find(x=>x.id===S.sel);if(!p){el.hidden=true;return}el.hidden=false;
  const vs=visitsOf(p),dish=vs.find(v=>v.dish)?.dish;
- el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${colorOf(p)}"></i> ${isUsual(p)?"Our usual":p.status==="been"?"Rated":"Wishlist"}${p.area?" · "+esc(p.area):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(p.name,null,1)}<button type="button" class="pname" data-info="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}"><h3>${esc(p.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div>${hoursHtml(osmFor(p))}
-  ${p.status==="been"?`<div class="duo"><div class="rev"><b>${esc(S.names.a)}</b><span class="stars">${stars(Math.round(pAvg(p,"a")))}</span><div>${esc(vs[0]?.n?.a||"")}</div></div><div class="rev"><b>${esc(S.names.b)}</b><span class="stars">${stars(Math.round(pAvg(p,"b")))}</span><div>${esc(vs[0]?.n?.b||"")}</div></div></div>${dish?`<div class="meta">Order again: <strong style="color:var(--ink)">${esc(dish)}</strong></div>`:""}${picsHtml(vs.flatMap(v=>v.photos||[]).slice(0,8))}`:p.note?`<p style="margin:0">${esc(p.note)}</p>`:""}
-  ${!posOf(p)?`<p class="note">Not on the map yet — tap Edit to set its location.</p>`:""}
-  <div class="acts"><button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button><button class="sec" data-go="${esc(p.id)}">${p.status==="been"?"Went again":"We went!"}</button>${p.status==="been"?`<button class="sec" data-memof="${esc(p.id)}">Memories</button>`:""}<button class="sec" data-edit="${esc(p.id)}">Edit</button>${posOf(p)?`<button class="sec" data-near="${esc(p.id)}">Nearby</button>`:""}<button class="sec" data-move="p|${esc(p.id)}">Move</button>${dirLink(p.name,p.area)}${menuBtn(p.name,p.area,p.menu||(osmFor(p)||{}).menu)}<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button><button class="ghost" data-fbplace="${esc(p.name)}">Report a problem</button></div>`}
+ const tg=[...(p.tags||[]),...((osmFor(p)||{}).c||"").split(";").filter(Boolean).map(cuiLabel)].slice(0,4);
+ el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="shd">${badge(p.name,null,1)}<div class="ctitle">${p.status==="been"?`<span class="stlbl yes">✓ Rated${isUsual(p)?" · Our usual":vs.length>1?" · Been "+vs.length+"×":" · Been"}</span>`:`<span class="stlbl no">Wishlist · Not been yet</span>`}<button type="button" class="pname" data-info="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}"><h3>${esc(p.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div><button type="button" class="gear" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit">${GEARSVG}</button></div>
+  ${tg.length?`<div class="tags stags">${tg.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+  ${p.status==="been"?`<div class="sstars"><span><b>${esc(S.names.a)}</b> <span class="stars">${stars(Math.round(pAvg(p,"a")))}</span></span><span><b>${esc(S.names.b)}</b> <span class="stars">${stars(Math.round(pAvg(p,"b")))}</span></span></div>`:""}
+  ${!posOf(p)?`<p class="note" style="margin:0">Not on the map yet. Tap the gear to set its location.</p>`:""}
+  <div class="acts sacts"><button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button><button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button></div>`}
 function renderMap(){if(!$("mapView").classList.contains("open"))return;drawPins();renderResults();renderSheet();$("openBtn").setAttribute("aria-pressed",!!S.openNow);if(!$("cuiSel").options.length)$("cuiSel").innerHTML=`<option value="">All cuisines</option>`+CUIS.map(c=>`<option value="${esc(c)}">${esc(cuiLabel(c))}</option>`).join("");$("cuiSel").value=S.cui||"";document.querySelector("[data-tool=heat]").setAttribute("aria-pressed",!!S.heat);
  document.querySelectorAll("[data-mf]").forEach(b=>b.setAttribute("aria-pressed",S.mf[b.dataset.mf]));$("mqX").hidden=!S.mq}
 function selectPlace(id,fly=true){S.sel=id;let xy=null;
@@ -1520,22 +1537,22 @@ function openInfo(key,ev){const D=$("dInfo");let h="";const isAv=String(key).sta
   ${a.c?sec("Food",`<div class="tags">${a.c.split(";").filter(Boolean).map(c=>`<span>${esc(cuiLabel(c))}</span>`).join("")}</div>`):""}
   ${sec("Opening hours",a.oh?live(st)+hoursRows(a.oh):`<p class="note">Hours not known yet.</p>`)}
   ${a.approx?sec("Location",`<p class="note">We don't know exactly where this is yet.</p>`):""}
-  <div class="acts stag" style="--i:${i++}"><button class="pri revbtn" data-review="av${a.i}">★ Review</button><button class="sec" data-want="${a.i}" data-iclose>+ Wishlist</button>${dirLink(a.name,ar)}${menuBtn(a.name,ar,a.menu)}</div></div>`}
+  <div class="acts stag" style="--i:${i++}"><button class="pri revbtn" data-review="av${a.i}">★ Review</button><button class="sec" data-want="${a.i}" data-iclose>+ Wishlist</button>${dirLink(a.name,ar)}${menuBtn(a.name,ar,a.menu)}<button class="sec" data-move="av|${a.i}" data-iclose>Move</button>${a.isMoved?`<button class="ghost" data-unmove="${a.i}" data-iclose>Reset spot</button>`:""}<button class="closebtn" data-closed="av|${a.i}" data-iclose>Closed down?</button></div></div>`}
  else{const p=S.places.find(x=>x.id===key);if(!p)return;const o=osmFor(p)||{};const vs=visitsOf(p);const st=ohState(o.oh);
   const tags=[...(p.tags||[]),...(o.c?o.c.split(";").filter(Boolean).map(cuiLabel):[])];
-  h=`<div class="ihead"><button class="x" data-iclose aria-label="Close">✕</button>${badge(p.name,null,1)}<h2 id="infoT">${esc(p.name)}</h2><div class="meta">${isUsual(p)?"Our usual":p.status==="been"?"Rated":"Wishlist"}${p.area?" · "+esc(p.area):""}${vs.length?" · "+vs.length+" visit"+(vs.length>1?"s":""):""}</div>
+  h=`<div class="ihead"><button class="x" data-iclose aria-label="Close">✕</button>${badge(p.name,null,1)}<h2 id="infoT">${esc(p.name)}</h2><button type="button" class="gear igear" data-edit="${esc(p.id)}" data-iclose aria-label="Edit ${esc(p.name)}" title="Edit">${GEARSVG}</button><div class="meta">${isUsual(p)?"Our usual":p.status==="been"?"Rated":"Wishlist"}${p.area?" · "+esc(p.area):""}${vs.length?" · "+vs.length+" visit"+(vs.length>1?"s":""):""}</div>
   ${p.status==="been"?`<div class="row" style="gap:16px;margin-top:10px;flex-wrap:wrap"><span><b>${esc(S.names.a)}</b> <span class="stars">${stars(Math.round(pAvg(p,"a")))}</span></span><span><b>${esc(S.names.b)}</b> <span class="stars">${stars(Math.round(pAvg(p,"b")))}</span></span></div>`:""}</div><div class="ibody">
   ${sec("About",(p.note||o.desc)?`<p>${esc(p.note||o.desc)}</p>`:`<p class="note">No description yet. Tap Edit to add a note.</p>`)}
   ${tags.length?sec("Food",`<div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`):""}
   ${o.oh?sec("Opening hours",live(st)+hoursRows(o.oh)):""}
   ${vs.length?sec("Our reviews",vs.map(v=>`<div class="ivisit"><div class="meta">${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</div><div class="duo"><div class="rev"><b>${esc(S.names.a)}</b><span class="stars">${stars(v.r?.a)}</span><div>${esc(v.n?.a||"")}</div></div><div class="rev"><b>${esc(S.names.b)}</b><span class="stars">${stars(v.r?.b)}</span><div>${esc(v.n?.b||"")}</div></div></div>${picsHtml(v.photos||[])}</div>`).join("")):""}
-  <div class="acts stag" style="--i:${i++}"><button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button><button class="sec" data-edit="${esc(p.id)}" data-iclose>Edit</button>${dirLink(p.name,p.area)}${menuBtn(p.name,p.area,p.menu||o.menu)}</div></div>`}
+  <div class="acts stag" style="--i:${i++}"><button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button>${vs.length?`<button class="sec" data-hist="${esc(p.id)}" data-iclose>History</button>`:""}${dirLink(p.name,p.area)}${menuBtn(p.name,p.area,p.menu||o.menu)}<button class="sec" data-move="p|${esc(p.id)}" data-iclose>Move</button><button class="closebtn" data-closed="p|${esc(p.id)}" data-iclose>Closed down?</button></div></div>`}
  $("infoBody").innerHTML=h;
  const r=ev&&ev.target&&ev.target.closest&&ev.target.closest("[data-info]")?.getBoundingClientRect();
  D.style.setProperty("--ix",r?Math.max(0,Math.min(innerWidth,r.left+40))+"px":"50%");D.style.setProperty("--iy",r?"70px":"30%");
  D.classList.remove("out");if(!D.open)D.showModal();D.scrollTop=0}
 function closeInfo(){const D=$("dInfo");if(!D.open)return;if(matchMedia("(prefers-reduced-motion:reduce)").matches){D.close();return}D.classList.add("out");setTimeout(()=>{D.close();D.classList.remove("out")},260)}
-$("dInfo").addEventListener("click",e=>{if(e.target===$("dInfo")){closeInfo();return}const b=e.target.closest("[data-iclose]");if(!b)return;if(b.dataset.want||b.dataset.edit)setTimeout(()=>{$("dInfo").close()},0);else closeInfo()});
+$("dInfo").addEventListener("click",e=>{if(e.target===$("dInfo")){closeInfo();return}const b=e.target.closest("[data-iclose]");if(!b)return;const d=b.dataset;if(d.want||d.edit||d.move||d.closed||d.unmove||d.hist)setTimeout(()=>{$("dInfo").close()},0);else closeInfo()});
 $("dInfo").addEventListener("cancel",e=>{e.preventDefault();closeInfo()});
 function burst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const glyph=["★","✦","★","✧","♥"];
  for(let k=0;k<14;k++){const s=document.createElement("i");s.className="burst";s.textContent=glyph[k%glyph.length];const ang=k/14*Math.PI*2,d=50+Math.random()*50;
