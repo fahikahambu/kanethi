@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../config.js"></script>
+<script src="../../brands.js"></script>
 <script src="../../shim.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Gaegu:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1072,8 +1073,9 @@ const ICON={c:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16
 const slug=n=>String(n).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"x";
 S.brands={};
 const SITEBASE=(location.pathname.match(/^.*?\/kanethi\//)||["/"])[0];
-const BRANDDEF={"ast-by-kavarna":{color:"#8b4334",url:"logos/ast-by-kavarna.png"},"ast":{color:"#8b4334",url:"logos/ast-by-kavarna.png"}};
-const MENUDEF={"ast-by-kavarna":"https://kavarna.cafe/ast/#/menu","ast":"https://kavarna.cafe/ast/#/menu"};
+/* place logos + menus kept in the repo's brands.js (window.KANETHI_BRANDS), keyed by slug of the place name */
+const BRANDDEF={},MENUDEF={};
+for(const[k,v]of Object.entries(window.KANETHI_BRANDS||{})){for(const key of [k,...(v.aliases||[]).map(slug)]){BRANDDEF[key]={color:v.color,url:v.logo};if(v.menu)MENUDEF[key]=v.menu}}
 function brandOf(name,t){const b=S.brands[slug(name)]||{};const bd=BRANDDEF[slug(name)]||{};const n=String(name).toLowerCase().trim();let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;
  return{color:/^#[0-9a-f]{6}$/i.test(b.color||"")?b.color:(bd.color||CHAIN[n]||BC[h%BC.length]),logo:imgSrc(b.logo||"")&&b.logo?imgSrc(b.logo):(bd.url?SITEBASE+bd.url:"")}}
 function typeOfName(name){const n=String(name).toLowerCase();const a=AV.find(x=>x.name.toLowerCase()===n);return a?a.t:(/caf|coffee|tea|bean|brew/.test(n)?"c":/bak|pastr|bread/.test(n)?"b":/ice|scoop|gelato|yogurt/.test(n)?"i":/burger|kfc|chicken|pizza|shawarma|snack/.test(n)?"f":"r")}
