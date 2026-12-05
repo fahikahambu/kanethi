@@ -278,8 +278,9 @@ html{scrollbar-color:var(--line) transparent;-webkit-text-size-adjust:100%}
 /* welcome: names were near-invisible in dark mode */
 .whob{color:#0b2f36}
 /* white on coral was 2.8:1; dark ink keeps the same colour and reads clearly */
-.pri{color:#1f0a05}.fab{color:#1f0a05}
-:root[data-skin=cocobloom] .pri{color:#f8f2e7}
+:root:not([data-skin]) .pri,:root[data-skin=ocean] .pri,:root[data-skin=bubblegum] .pri,:root[data-skin=lagoon] .pri,:root[data-skin=sunset] .pri{color:#1f0a05}
+/* Choco: the Pick button was brown on a brown panel */
+:root[data-skin=choco] .pick .pri{background:#fde7ee;color:#6b3426}
 /* drawer: current page as a soft tint instead of a side stripe */
 .nav[aria-current=true]{box-shadow:none;background:color-mix(in srgb,var(--coral) 14%,var(--card));font-weight:800}
 /* tiny map credit */
