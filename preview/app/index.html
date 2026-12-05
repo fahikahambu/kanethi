@@ -300,6 +300,65 @@ body[data-view] main{position:relative}
 #dVisit.wow .rate button:nth-child(1){animation-delay:.18s}#dVisit.wow .rate button:nth-child(2){animation-delay:.24s}#dVisit.wow .rate button:nth-child(3){animation-delay:.3s}#dVisit.wow .rate button:nth-child(4){animation-delay:.36s}#dVisit.wow .rate button:nth-child(5){animation-delay:.42s}
 @keyframes starIn{from{transform:scale(0) rotate(-90deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#dInfo[open],#dInfo.out,#dVisit.wow[open],#dVisit.wow .rate button,#dInfo[open] .stag,.burst,.revbtn.pop{animation:none!important;opacity:1}}
+/* cards: gear + status label */
+.chead{display:flex;gap:12px;align-items:center}
+.ctitle{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ctitle h3{margin:0}
+.gear{flex:0 0 auto;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:transparent;color:var(--soft);display:inline-grid;place-items:center;box-shadow:none;border:0}
+.gear:hover,.gear:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.stlbl{font-size:12px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;line-height:1.3}
+.stlbl.yes{background:color-mix(in srgb,var(--been) 16%,transparent);color:var(--been)}
+.stlbl.no{background:color-mix(in srgb,var(--soft) 13%,transparent);color:var(--soft)}
+/* review dialog */
+#dVisit{width:min(560px,100vw);max-width:100vw;max-height:94vh;overflow:auto;border-radius:28px}
+#fVisit{display:flex;flex-direction:column;gap:0;padding:0}
+.vhead{padding:22px 22px 18px;background:linear-gradient(150deg,var(--lag),var(--lag2));color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.vkick{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.vhead h2{margin:0;font-size:clamp(24px,5.5vw,32px);line-height:1.1}
+.vdate{align-self:flex-start;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;background:color-mix(in srgb,#fff 75%,transparent);border-radius:999px;padding:4px 6px 4px 12px;font-weight:700;color:#1d1d2b}
+.vdate input{border:0;background:none;font:inherit;color:inherit;min-height:34px;padding:0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vbody{padding:18px 22px 8px;display:flex;flex-direction:column;gap:18px}
+.vcol{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 14px}
+.vlab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.rate.big{gap:4px;justify-content:center}
+.rate.big button{width:48px;min-height:48px;font-size:38px;transition:transform .15s}
+.rate.big button.on{color:var(--gold);text-shadow:0 2px 0 color-mix(in srgb,var(--gold) 45%,#000)}
+.rate.big button:active{transform:scale(1.25)}
+.rword{font-weight:800;font-size:15px;color:var(--soft);min-height:1.4em}.rword.set{color:var(--ink)}
+.vnote{width:100%;min-height:96px;border-radius:16px;text-align:left}
+.vfield{display:flex;flex-direction:column;gap:8px}
+.vph{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.vadd,.vth{aspect-ratio:1;border-radius:18px;overflow:hidden;position:relative}
+.vadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed color-mix(in srgb,var(--coral) 55%,var(--line));background:color-mix(in srgb,var(--coral) 6%,var(--card));color:var(--coral);font-weight:800;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}
+.vadd:hover{background:color-mix(in srgb,var(--coral) 12%,var(--card))}.vadd:active{transform:scale(.95)}
+.vadd input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.vadd:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.vth img{width:100%;height:100%;object-fit:cover;display:block;animation:thIn .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes thIn{from{transform:scale(.6);opacity:0}}
+.vth.old::after{content:"saved";position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:800;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:1px 7px}
+.vrm{position:absolute;top:5px;right:5px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;border:0}
+.vother{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.vfoot{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;padding:12px 22px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+/* history */
+#dHist{width:min(640px,100vw);max-width:100vw;max-height:94vh;overflow:auto;border-radius:28px}
+#dHist[open]{animation:visitIn .45s cubic-bezier(.25,1.3,.45,1)}#dHist.out{animation:infoOut .24s ease-in forwards}
+#dHist .ihead h2{margin:2px 0 10px}
+.hstats{display:flex;gap:10px}.hstats div{flex:1;background:color-mix(in srgb,#fff 70%,transparent);border-radius:16px;padding:10px 12px;color:#1d1d2b;display:flex;flex-direction:column}
+.hstats b{font-size:26px;line-height:1}.hstats span{font-size:12px;font-weight:700;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsum{margin:0;font-size:16px;line-height:1.5}
+.hseg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.hseg button{flex:1;min-height:40px;border-radius:999px;background:none;font-weight:800;color:var(--soft);font-size:14px;padding:4px 8px;white-space:normal;line-height:1.15;font-size:13.5px;box-shadow:none;border:0}
+.hseg button[aria-selected=true]{background:var(--coral);color:#fff}
+.htl{position:relative;display:flex;flex-direction:column;gap:14px;padding-left:22px}
+.htl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;border-left:2px dashed var(--line)}
+.hvis{position:relative}.hdot{position:absolute;left:-22px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--bg)}
+.hcard,.hrev{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.hrev{margin-bottom:10px}.hrev p,.hpair p{margin:0;font-size:15px}
+.hpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hpair>div{display:flex;flex-direction:column;gap:2px}
+#dHist[open] .stag{opacity:0;animation:stagIn .4s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.1s + var(--i)*.06s)}
+@media(max-width:420px){.hpair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#dHist[open],#dHist.out,#dHist[open] .stag,.vth img{animation:none!important;opacity:1}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;1,9..144,400&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>/* shared preview tweaks (all layouts) */
@@ -676,18 +735,22 @@ body[data-view] main{position:relative}
 </form></dialog>
 
 <dialog id="dVisit"><form id="fVisit" method="dialog">
- <h2 id="dVisitT">We went!</h2>
- <label>Date<input class="f" type="date" id="vDate" required></label>
- <div id="vOther" class="rev" hidden></div>
+ <div class="vhead"><div class="vkick">Review</div><h2 id="dVisitT">We went!</h2>
+  <label class="vdate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="sr">Date</span><input type="date" id="vDate" required></label></div>
+ <div class="vbody">
+ <div id="vOther" class="vother" hidden></div>
  <div class="duo" id="vDuo">
-  <div id="vColA"><label id="vLA">Rating</label><div class="rate" id="rA"></div><label style="margin-top:6px">Notes<textarea class="f" id="vNA" maxlength="1000"></textarea></label></div>
-  <div id="vColB"><label id="vLB">Rating</label><div class="rate" id="rB"></div><label style="margin-top:6px">Notes<textarea class="f" id="vNB" maxlength="1000"></textarea></label></div>
+  <div id="vColA" class="vcol"><label id="vLA" class="vlab">Rating</label><div class="rate big" id="rA"></div><div class="rword" id="rwA"></div><textarea class="f vnote" id="vNA" maxlength="1000" placeholder="What did you think? The vibe, the food, the service…" aria-label="Notes"></textarea></div>
+  <div id="vColB" class="vcol"><label id="vLB" class="vlab">Rating</label><div class="rate big" id="rB"></div><div class="rword" id="rwB"></div><textarea class="f vnote" id="vNB" maxlength="1000" placeholder="What did you think? The vibe, the food, the service…" aria-label="Notes"></textarea></div>
  </div>
- <label>Favourite dish (order this again!)<input class="f" id="vDish" maxlength="100"></label>
- <label>Photos<input class="f" type="file" id="vPics" accept="image/*" multiple></label>
- <p class="note" id="vPicNote"></p>
- <div class="row"><button type="button" class="ghost" id="vDel" hidden>Delete visit</button><span style="flex:1"></span><button type="button" class="sec" data-close>Cancel</button><button class="pri" type="submit" id="vSave">Save visit</button></div>
+ <label class="vfield"><span class="vlab">🍽 Favourite dish</span><input class="f" id="vDish" maxlength="100" placeholder="The thing to order again"></label>
+ <div class="vfield"><span class="vlab">📸 Photos</span>
+  <div class="vph" id="vPh"><label class="vadd" id="vAdd"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Add photos</span><input type="file" id="vPics" accept="image/*" multiple></label></div>
+  <p class="note" id="vPicNote" style="margin:4px 0 0"></p></div>
+ </div>
+ <div class="vfoot"><button type="button" class="ghost" id="vDel" hidden>Delete visit</button><span style="flex:1"></span><button type="button" class="sec" data-close>Cancel</button><button class="pri" type="submit" id="vSave">Save review</button></div>
 </form></dialog>
+<dialog id="dHist" aria-labelledby="histT"><div id="histBody"></div></dialog>
 
 <dialog id="dNames"><form id="fNames" method="dialog">
  <h2>Who are we?</h2>
@@ -835,20 +898,21 @@ function home(){const st=stats();const eg=S.places[0]?.name;
    <div><h2 class="sect">Top rated</h2>${st.top.length?`<div class="rowlist">${st.top.map(({p,s},i)=>`<button class="ri" data-onmap="${esc(p.id)}"><b style="font:800 22px Gabarito;color:var(--coral)">${i+1}</b><span class="grow">${esc(p.name)}<small>${esc(p.area||"")}</small></span><span class="stars">${s.toFixed(1)}★</span></button>`).join("")}</div>`:`<div class="empty">Rate a few places and your favourites show up here.</div>`}</div>
    <div><h2 class="sect">Lately</h2>${st.recent.length?`<div class="rowlist">${st.recent.map(({p,v})=>`<button class="ri" data-memof="${esc(p.id)}"><span class="grow">${esc(p.name)}<small>${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</small></span><span class="stars">${stars(Math.round(avg([v.r?.a,v.r?.b].filter(Boolean))))}</span></button>`).join("")}</div>`:`<div class="empty">Your recent dates out show up here.</div>`}</div>
   </div></main>`}
+function cardHead(p,label){return `<div class="chead">${badge(p.name,null,1)}<div class="ctitle"><h3>${esc(p.name)}</h3>${label}</div><button type="button" class="gear" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`}
 function wantCard(p){return `<article class="card">
- <div style="display:flex;gap:12px;align-items:center">${badge(p.name,null,1)}<h3>${esc(p.name)}</h3></div><div class="meta">${esc(p.area||"Somewhere in the Maldives")}</div>
+ ${cardHead(p,`<span class="stlbl no">Not been yet</span>`)}<div class="meta">${esc(p.area||"Somewhere in the Maldives")}</div>
  ${(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
  ${p.note?`<p style="margin:0">${esc(p.note)}</p>`:""}
- <div class="acts"><button class="pri" data-go="${esc(p.id)}">We went!</button>${posOf(p)?`<button class="sec" data-onmap="${esc(p.id)}">Map</button>`:""}<button class="sec" data-edit="${esc(p.id)}">Edit</button>${menuBtn(p.name,p.area,p.menu)}${pClosed(p)?`<button class="closebtn" data-reopen="p|${esc(p.id)}">Reopen</button>`:`<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button>`}</div></article>`}
+ <div class="acts">${posOf(p)?`<button class="sec" data-onmap="${esc(p.id)}">Map</button>`:""}<button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button>${menuBtn(p.name,p.area,p.menu)}${pClosed(p)?`<button class="closebtn" data-reopen="p|${esc(p.id)}">Reopen</button>`:`<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button>`}</div></article>`}
 function picsHtml(ids){ids=(ids||[]).filter(imgSrc);return ids.length?`<div class="pics">${ids.map(i=>`<img src="${imgSrc(i)}" alt="Photo" loading="lazy" data-big="${esc(i)}">`).join("")}</div>`:""}
 function beenCard(p){const vs=visitsOf(p),last=vs[0]||{};const dish=vs.find(v=>v.dish)?.dish;
  return `<article class="card">${isUsual(p)?`<span class="usual">Our usual · ${vs.length} visits</span>`:""}
- <div style="display:flex;gap:12px;align-items:center">${badge(p.name,null,1)}<h3>${esc(p.name)}</h3></div><div class="meta">${esc(p.area||"Maldives")} · last went ${esc(fmtD(last.date||""))}${vs.length===2?" · 2 visits":""}</div>
+ ${cardHead(p,`<span class="stlbl yes">✓ Been${vs.length>1?" · "+vs.length+" visits":""}</span>`)}<div class="meta">${esc(p.area||"Maldives")} · last went ${esc(fmtD(last.date||""))}</div>
  <div class="duo"><div class="rev"><b>${esc(S.names.a)}</b><span class="stars">${stars(Math.round(pAvg(p,"a")))}</span><div>${esc(last.n?.a||"")}</div></div>
  <div class="rev"><b>${esc(S.names.b)}</b><span class="stars">${stars(Math.round(pAvg(p,"b")))}</span><div>${esc(last.n?.b||"")}</div></div></div>
  ${dish?`<div class="meta">Order again: <strong style="color:var(--ink)">${esc(dish)}</strong></div>`:""}
  ${picsHtml(vs.flatMap(v=>v.photos||[]).slice(0,12))}
- <div class="acts">${S.who&&last.id&&!(last.r?.[S.who]||last.n?.[S.who])?`<button class="pri" data-ev="${esc(p.id)}|${esc(last.id)}">Add my review</button>`:""}<button class="${S.who&&last.id&&!(last.r?.[S.who]||last.n?.[S.who])?"sec":"pri"}" data-go="${esc(p.id)}">Went again</button><button class="sec" data-memof="${esc(p.id)}">All visits</button>${posOf(p)?`<button class="sec" data-onmap="${esc(p.id)}">Map</button>`:""}<button class="sec" data-edit="${esc(p.id)}">Edit</button>${menuBtn(p.name,p.area,p.menu)}${pClosed(p)?`<button class="closebtn" data-reopen="p|${esc(p.id)}">Reopen</button>`:`<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button>`}</div></article>`}
+ <div class="acts">${posOf(p)?`<button class="sec" data-onmap="${esc(p.id)}">Map</button>`:""}<button class="pri revbtn" data-review="${esc(p.id)}">★ ${S.who&&last.id&&!(last.r?.[S.who]||last.n?.[S.who])?"Add my review":"Review"}</button>${vs.length?`<button class="sec" data-hist="${esc(p.id)}">History</button>`:""}${menuBtn(p.name,p.area,p.menu)}${pClosed(p)?`<button class="closebtn" data-reopen="p|${esc(p.id)}">Reopen</button>`:`<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button>`}</div></article>`}
 function listView(kind){
  const list=S.places.filter(p=>!pClosed(p)&&(kind==="been")===(p.status==="been")&&(!S.tag||(p.tags||[]).includes(S.tag)))
   .sort((a,b)=>kind==="been"?String(visitsOf(b)[0]?.date).localeCompare(String(visitsOf(a)[0]?.date)):(b.created||0)-(a.created||0));
@@ -1337,13 +1401,20 @@ $("pDel").addEventListener("click",async()=>{const b=$("pDel");
  if(b.dataset.sure){$("dPlace").close();if(S.sel===S.edit.id)S.sel=null;await del(S.edit.id);toast("Deleted")}else{b.dataset.sure="1";b.textContent="Tap again to delete"}});
 
 /* ---------- visit dialog ---------- */
-function rateRow(k){$(k==="a"?"rA":"rB").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${k}${n}" class="${n<=S.rate[k]?"on":""}" aria-label="${n} stars">★</button>`).join("")}
+const RWORD=["Tap a star","Not for us","It was okay","Pretty good","Really good","Amazing!"];
+S.newPics=[];S.oldPics=[];
+function renderPh(){const ph=$("vPh");ph.querySelectorAll(".vth").forEach(x=>x.remove());const add=$("vAdd");
+ S.oldPics.filter(imgSrc).forEach(id=>add.insertAdjacentHTML("beforebegin",`<div class="vth old"><img src="${imgSrc(id)}" alt="Saved photo"></div>`));
+ S.newPics.forEach((f,i)=>{const u=URL.createObjectURL(f);add.insertAdjacentHTML("beforebegin",`<div class="vth"><img src="${u}" alt="New photo ${i+1}"><button type="button" class="vrm" data-rmpic="${i}" aria-label="Remove photo">✕</button></div>`)})}
+$("vPics").addEventListener("change",e=>{for(const f of e.target.files)if(S.newPics.length<12)S.newPics.push(f);e.target.value="";renderPh()});
+$("vPh").addEventListener("click",e=>{const b=e.target.closest("[data-rmpic]");if(!b)return;S.newPics.splice(+b.dataset.rmpic,1);renderPh()});
+function rateRow(k){const w=$(k==="a"?"rwA":"rwB");if(w){w.textContent=RWORD[S.rate[k]||0];w.classList.toggle("set",!!S.rate[k])}$(k==="a"?"rA":"rB").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${k}${n}" class="${n<=S.rate[k]?"on":""}" aria-label="${n} stars">★</button>`).join("")}
 function openVisit(p,v){S.visit={pid:p.id,v:v||null};S.rate={a:v?.r?.a||0,b:v?.r?.b||0};
  $("dVisitT").textContent=v?"Edit visit — "+p.name:(p.status==="been"?"Went again to ":"We went to ")+p.name+"!";
  $("vDate").value=v?.date||new Date().toISOString().slice(0,10);$("vNA").value=v?.n?.a||"";$("vNB").value=v?.n?.b||"";
- $("vDish").value=v?.dish||"";$("vPics").value="";$("vDel").hidden=!v;$("vDel").dataset.sure="";$("vDel").textContent="Delete visit";
+ $("vDish").value=v?.dish||"";$("vPics").value="";S.newPics=[];S.oldPics=(v?.photos||[]).slice();renderPh();$("vDel").hidden=!v;$("vDel").dataset.sure="";$("vDel").textContent="Delete visit";
  $("vLA").textContent=S.names.a+"'s rating";$("vLB").textContent=S.names.b+"'s rating";
- $("vPicNote").textContent=S.assets?(v?.photos?.length?`${v.photos.length} photo(s) already saved; new ones are added.`:""):"Photo uploads need edit access to this page.";
+ $("vPicNote").textContent=S.assets?"":"Photo uploads need edit access to this page.";
  $("vPics").disabled=!S.assets;rateRow("a");rateRow("b");
  const w=S.who,o=w==="a"?"b":"a";$("vColA").hidden=!!w&&w!=="a";$("vColB").hidden=!!w&&w!=="b";$("vDuo").style.gridTemplateColumns=w?"1fr":"";
  if(w){$("vL"+w.toUpperCase()).textContent="Your rating — "+S.names[w];
@@ -1355,14 +1426,14 @@ $("dVisit").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if
 $("fVisit").addEventListener("submit",async e=>{e.preventDefault();
  const p=S.places.find(x=>x.id===S.visit.pid);if(!p)return;const old=S.visit.v;
  const btn=$("vSave");btn.disabled=true;btn.textContent="Saving…";const ids=[];
- for(const f of $("vPics").files){try{const r=await S.assets.upload(f);ids.push(r.id)}catch(err){toast("A photo didn't upload")}}
+ for(const f of S.newPics){try{const r=await S.assets.upload(f);ids.push(r.id)}catch(err){toast("A photo didn't upload")}}
  const fresh=S.places.find(x=>x.id===p.id)||p;const cur=old?((fresh.visits||[]).find(x=>x.id===old.id)||old):null;
  const mine={a:{r:S.rate.a,n:$("vNA").value.trim()},b:{r:S.rate.b,n:$("vNB").value.trim()}};
  const r={...(cur?.r||{})},n={...(cur?.n||{})};
  for(const k of (S.who?[S.who]:["a","b"])){r[k]=mine[k].r;n[k]=mine[k].n}
  const v={id:cur?.id||uid(),date:$("vDate").value,r,n,dish:$("vDish").value.trim(),photos:[...(cur?.photos||[]),...ids]};
  const visits=(fresh.visits||[]).filter(x=>x.id!==v.id).concat(v);
- btn.disabled=false;btn.textContent="Save visit";$("dVisit").close();
+ btn.disabled=false;btn.textContent="Save review";S.newPics=[];$("dVisit").close();
  const wasWant=p.status!=="been";if(wasWant&&S.pick===p.id)S.pick=null;
  await put({...fresh,status:"been",visits});toast(wasWant?"Moved to Rated 🎉":"Visit saved")});
 $("vDel").addEventListener("click",async()=>{const b=$("vDel");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete";return}
@@ -1385,6 +1456,7 @@ document.addEventListener("click",e=>{
  else if("at" in d){S.at=d.at;renderAvail()}
  else if("aa" in d){S.aa=d.aa;renderAvail()}
  else if(d.info)openInfo(d.info,e);
+ else if(d.hist)openHist(d.hist);
  else if(d.review)startReview(d.review,t);
  else if(d.go){const p=find(d.go);if(p)openVisit(p)}
  else if(d.edit){const p=find(d.edit);if(p)openPlace(p)}
@@ -1415,6 +1487,27 @@ document.addEventListener("click",e=>{
  else if("pick" in d){const pool=S.places.filter(p=>p.status!=="been"&&!pClosed(p)&&(!S.pickTag||(p.tags||[]).includes(S.pickTag)));
   if(!pool.length){toast(S.pickTag?"Nothing on the wishlist with that vibe":"Add some places to your wishlist first");return}
   let c=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&c.id===S.pick)c=pool.find(p=>p.id!==S.pick);S.pick=c.id;render()}});
+/* ---------- history (only for places you've reviewed) ---------- */
+S.histTab="v";
+function verdict(v){const a=v.r?.a||0,b=v.r?.b||0;if(!a&&!b)return"No ratings yet";if(!a||!b)return (a||b)>=4?"Loved it":(a||b)<=2?"Not a hit":"Decent";
+ if(a>=4&&b>=4)return"You both loved it";if(Math.abs(a-b)>=2)return(a>b?S.names.a:S.names.b)+" liked it more";if(a<=2&&b<=2)return"Not a hit for either of you";return"Pretty good for both"}
+function openHist(id,tab){const p=S.places.find(x=>x.id===id);if(!p)return;S.histP=id;if(tab)S.histTab=tab;const vs=visitsOf(p);const D=$("dHist");
+ const A=pAvg(p,"a"),B=pAvg(p,"b"),dishes=[...new Set(vs.map(v=>v.dish).filter(Boolean))];const first=vs[vs.length-1];
+ const sum=`${vs.length===1?"You've been once":`You've been ${vs.length} times`}${first?.date?` since ${esc(fmtD(first.date))}`:""}.${A||B?` ${esc(S.names.a)} averages ${A?A.toFixed(1)+"★":"–"}, ${esc(S.names.b)} ${B?B.toFixed(1)+"★":"–"}.`:""}${dishes.length?` Go-to order: ${esc(dishes.slice(0,3).join(", "))}.`:""}`;
+ const tabs=[["v","Visits"],["a",S.names.a],["b",S.names.b]];
+ const person=k=>{const mine=vs.filter(v=>v.r?.[k]||v.n?.[k]);return mine.length?mine.map((v,i)=>`<div class="hrev stag" style="--i:${i}"><div class="row" style="justify-content:space-between"><span class="meta">${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</span><span class="stars">${stars(v.r?.[k])}</span></div>${v.n?.[k]?`<p>${esc(v.n[k])}</p>`:`<p class="note">No notes, just stars.</p>`}</div>`).join(""):`<p class="note">${esc(S.names[k])} hasn't reviewed this place yet.</p>`};
+ const visits=vs.map((v,i)=>`<div class="hvis stag" style="--i:${i}"><div class="hdot"></div><div class="hcard"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${esc(fmtD(v.date))}</b><div class="meta">${esc(verdict(v))}${v.dish?" · "+esc(v.dish):""}</div></div><button type="button" class="gear" data-ev="${esc(p.id)}|${esc(v.id)}" aria-label="Edit this visit">✎</button></div>
+  <div class="hpair"><div><span class="meta">${esc(S.names.a)}</span><span class="stars">${stars(v.r?.a)}</span>${v.n?.a?`<p>${esc(v.n.a)}</p>`:""}</div><div><span class="meta">${esc(S.names.b)}</span><span class="stars">${stars(v.r?.b)}</span>${v.n?.b?`<p>${esc(v.n.b)}</p>`:""}</div></div>${picsHtml(v.photos||[])}</div></div>`).join("");
+ $("histBody").innerHTML=`<div class="ihead"><button class="x" data-hclose aria-label="Close">✕</button>${badge(p.name,null,1)}<div class="vkick" style="margin-top:12px">History</div><h2 id="histT">${esc(p.name)}</h2>
+  <div class="hstats"><div><b>${vs.length}</b><span>visit${vs.length===1?"":"s"}</span></div><div><b>${A?A.toFixed(1):"–"}</b><span>${esc(S.names.a)}</span></div><div><b>${B?B.toFixed(1):"–"}</b><span>${esc(S.names.b)}</span></div></div></div>
+  <div class="ibody"><p class="hsum">${sum}</p>
+  <div class="hseg" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-htab="${k}" aria-selected="${S.histTab===k}">${esc(l)}</button>`).join("")}</div>
+  <div class="hpane">${S.histTab==="v"?`<div class="htl">${visits}</div>`:person(S.histTab)}</div>
+  <div class="acts"><button class="pri revbtn" data-review="${esc(p.id)}">★ Review</button></div></div>`;
+ if(!D.open){D.classList.remove("out");D.showModal();D.scrollTop=0}}
+$("dHist").addEventListener("click",e=>{const D=$("dHist");if(e.target===D||e.target.closest("[data-hclose]")){D.classList.add("out");setTimeout(()=>{D.close();D.classList.remove("out")},240);return}
+ const t=e.target.closest("[data-htab]");if(t){openHist(S.histP,t.dataset.htab);return}
+ if(e.target.closest("[data-ev],[data-review]"))setTimeout(()=>D.open&&D.close(),0)});
 /* ---------- full details + review ---------- */
 const DAYN={Mo:"Mon",Tu:"Tue",We:"Wed",Th:"Thu",Fr:"Fri",Sa:"Sat",Su:"Sun",PH:"Holidays"};
 function hoursRows(oh){if(!oh)return"";return `<div class="ihours">${oh.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)[A-Za-z,\- ]*?)\s+(\d.*|off|closed)$/i);
