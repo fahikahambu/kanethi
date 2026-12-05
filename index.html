@@ -278,9 +278,10 @@ body[data-view] main{position:relative}
 #dInfo::backdrop{background:rgba(10,20,30,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .ihead{position:relative;padding:22px 22px 18px;background:linear-gradient(150deg,var(--lag),var(--lag2));color:var(--ink);overflow:hidden}
 .ihead .bdg{width:64px;height:64px;border-radius:20px;font-size:28px;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
-.ihead h2{font-size:clamp(28px,6vw,38px);margin:12px 0 4px;line-height:1.05}
+.ihead h2{font-size:clamp(28px,6vw,38px);margin:12px 0 4px;line-height:1.05;padding-right:4px}
+.ihead>.bdg{margin-right:120px}
 .ihead .meta{color:inherit;opacity:.85}
-.ihead .x{position:absolute;top:14px;right:14px}
+.ihead .x{position:absolute;top:16px;right:16px;width:44px;height:44px;min-height:44px;padding:0}
 .ihead .row{justify-content:flex-start}
 .ibody{padding:18px 22px 24px;display:flex;flex-direction:column;gap:18px}
 .isec h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -360,7 +361,7 @@ body[data-view] main{position:relative}
 @media(max-width:420px){.hpair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#dHist[open],#dHist.out,#dHist[open] .stag,.vth img{animation:none!important;opacity:1}}
 
-#mapPop .shd{display:flex;gap:10px;align-items:center;padding-right:40px}
+#mapPop .shd{display:flex;gap:10px;align-items:center;padding-right:72px}
 #mapPop .shd .bdg{width:44px;height:44px;border-radius:14px}
 #mapPop .ctitle{gap:2px}
 #mapPop .pname{padding:2px 6px!important}
@@ -372,7 +373,7 @@ body[data-view] main{position:relative}
 .sstars{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .sacts{gap:8px}.sacts button{min-height:40px;padding:0 16px;font-size:15px}
 #mapPop{gap:10px}
-.igear{position:absolute;top:14px;right:62px;background:color-mix(in srgb,#fff 70%,transparent);color:#1d1d2b;width:40px;height:40px;min-height:40px}
+.igear{position:absolute;top:16px;right:76px;background:color-mix(in srgb,#fff 70%,transparent);color:#1d1d2b;width:40px;height:40px;min-height:40px}
 </style>
 </head>
 <body>
@@ -456,9 +457,9 @@ body[data-view] main{position:relative}
   <div id="vColA" class="vcol"><label id="vLA" class="vlab">Rating</label><div class="rate big" id="rA"></div><div class="rword" id="rwA"></div><textarea class="f vnote" id="vNA" maxlength="1000" placeholder="What did you think? The vibe, the food, the service…" aria-label="Notes"></textarea></div>
   <div id="vColB" class="vcol"><label id="vLB" class="vlab">Rating</label><div class="rate big" id="rB"></div><div class="rword" id="rwB"></div><textarea class="f vnote" id="vNB" maxlength="1000" placeholder="What did you think? The vibe, the food, the service…" aria-label="Notes"></textarea></div>
  </div>
- <label class="vfield"><span class="vlab">🍽 Favourite dish</span><input class="f" id="vDish" maxlength="100" placeholder="The thing to order again"></label>
- <div class="vfield"><span class="vlab">📸 Photos</span>
-  <div class="vph" id="vPh"><label class="vadd" id="vAdd"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Add photos</span><input type="file" id="vPics" accept="image/*" multiple></label></div>
+ <label class="vfield"><span class="vlab">Favourite dish</span><input class="f" id="vDish" maxlength="100" placeholder="The thing to order again"></label>
+ <div class="vfield"><span class="vlab">Photos</span>
+  <div class="vph" id="vPh"><label class="vadd" id="vAdd"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="sr">Add photos</span><input type="file" id="vPics" accept="image/*" multiple aria-label="Add photos"></label></div>
   <p class="note" id="vPicNote" style="margin:4px 0 0"></p></div>
  </div>
  <div class="vfoot"><button type="button" class="ghost" id="vDel" hidden>Delete visit</button><span style="flex:1"></span><button type="button" class="sec" data-close>Cancel</button><button class="pri" type="submit" id="vSave">Save review</button></div>
@@ -1053,7 +1054,7 @@ function renderSheet(){const el=$("mapPop");if(!S.sel||S.placing){el.hidden=true
  const p=S.places.find(x=>x.id===S.sel);if(!p){el.hidden=true;return}el.hidden=false;
  const vs=visitsOf(p),dish=vs.find(v=>v.dish)?.dish;
  const tg=[...(p.tags||[]),...((osmFor(p)||{}).c||"").split(";").filter(Boolean).map(cuiLabel)].slice(0,4);
- el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="shd">${badge(p.name,null,1)}<div class="ctitle">${p.status==="been"?`<span class="stlbl yes">✓ Rated${isUsual(p)?" · Our usual":vs.length>1?" · Been "+vs.length+"×":" · Been"}</span>`:`<span class="stlbl no">Wishlist · Not been yet</span>`}<button type="button" class="pname" data-info="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}"><h3>${esc(p.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div><button type="button" class="gear" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit">${GEARSVG}</button></div>
+ el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="shd">${badge(p.name,null,1)}<div class="ctitle">${p.status==="been"?`<span class="stlbl yes">✓ Rated${isUsual(p)?" · Our usual":vs.length>1?" · Been "+vs.length+"×":" · Been"}</span>`:`<span class="stlbl no">Wishlist · Not been yet</span>`}<button type="button" class="pname" data-info="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}"><h3>${esc(p.name)}</h3><span class="pmore" aria-hidden="true">Details ›</span></button></div></div>
   ${tg.length?`<div class="tags stags">${tg.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
   ${p.status==="been"?`<div class="sstars"><span><b>${esc(S.names.a)}</b> <span class="stars">${stars(Math.round(pAvg(p,"a")))}</span></span><span><b>${esc(S.names.b)}</b> <span class="stars">${stars(Math.round(pAvg(p,"b")))}</span></span></div>`:""}
   ${!posOf(p)?`<p class="note" style="margin:0">Not on the map yet. Tap the gear to set its location.</p>`:""}
