@@ -598,10 +598,10 @@ body[data-view] main{position:relative}
    <button id="mqX" type="button" aria-label="Clear search" hidden>✕</button>
   </div>
   <div class="legend" id="legend">
-   <button class="lg" data-mf="want" aria-pressed="true"><i class="dot" style="background:var(--coral)"></i>Want to try</button>
-   <button class="lg" data-mf="been" aria-pressed="true"><i class="dot" style="background:var(--been)"></i>Been there</button>
+   <button class="lg" data-mf="want" aria-pressed="true"><i class="dot" style="background:var(--coral)"></i>Wishlist</button>
+   <button class="lg" data-mf="been" aria-pressed="true"><i class="dot" style="background:var(--been)"></i>Rated</button>
    <span class="lg" style="cursor:default"><i class="dot" style="background:var(--gold)"></i>Our usual</span>
-   <button class="lg" data-mf="avail" aria-pressed="true"><i class="dot" style="background:#7c8a99"></i>Available</button>
+   <button class="lg" data-mf="avail" aria-pressed="true"><i class="dot" style="background:#7c8a99"></i>Places</button>
    <button class="lg" id="openBtn" aria-pressed="false">Open now</button>
    <select class="lg" id="cuiSel" aria-label="Cuisine"></select>
   </div>
@@ -682,6 +682,13 @@ body[data-view] main{position:relative}
  <p class="note" id="fbCtx"></p>
  <div id="fbList"></div>
  <button class="pri" type="submit" id="fbSend" style="width:100%">Send</button>
+</form></dialog>
+<dialog id="dPick"><form method="dialog" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="pickT">Add to the wishlist</h2><button type="button" class="ghost" data-close aria-label="Close" style="font-size:20px">✕</button></div>
+ <button type="button" class="pri" id="pickNew" style="align-self:stretch">+ Add a new place</button>
+ <p class="note" id="pickNote" style="margin:0"></p>
+ <input id="pickQ" type="search" class="f" style="border-radius:999px" placeholder="Search places…" aria-label="Search places" autocomplete="off">
+ <div class="alist" id="pickList" style="max-height:min(56vh,520px);overflow:auto"></div>
 </form></dialog>
 <dialog id="dSkin"><form method="dialog" style="padding:20px;display:flex;flex-direction:column;gap:12px">
  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Theme</h2><button type="button" class="ghost" data-close aria-label="Close" style="font-size:20px">✕</button></div>
@@ -807,7 +814,7 @@ function beenCard(p){const vs=visitsOf(p),last=vs[0]||{};const dish=vs.find(v=>v
 function listView(kind){
  const list=S.places.filter(p=>!pClosed(p)&&(kind==="been")===(p.status==="been")&&(!S.tag||(p.tags||[]).includes(S.tag)))
   .sort((a,b)=>kind==="been"?String(visitsOf(b)[0]?.date).localeCompare(String(visitsOf(a)[0]?.date)):(b.created||0)-(a.created||0));
- return `<main><div id="warn"></div><h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:14px">${kind==="been"?"Been there":"Want to try"}</h1>
+ return `<main><div id="warn"></div><h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:14px">${kind==="been"?"Rated":"Wishlist"}</h1>
  <div class="tagrow">${["",...TAGS].map(t=>`<button class="tg" data-tag="${esc(t)}" aria-pressed="${S.tag===t}">${t?esc(t):"All"}</button>`).join("")}</div>
  ${list.length?`<div class="grid">${list.map(kind==="been"?beenCard:wantCard).join("")}</div>`
  :`<div class="empty">${S.tag?"Nothing with that tag yet.":kind==="want"?"Your wishlist is empty. Tap “+ Add a place” for somewhere you both want to try.":"Nowhere yet! Open a place on your wishlist and tap “We went!”."}</div>`}</main>`}
@@ -821,9 +828,9 @@ function memView(){
   ${v.dish?`<div class="meta">Favourite: <strong style="color:var(--ink)">${esc(v.dish)}</strong></div>`:""}${picsHtml(v.photos)}
   <div class="acts">${S.who&&!(v.r?.[S.who]||v.n?.[S.who])?`<button class="pri" data-ev="${esc(p.id)}|${esc(v.id)}">Add my review</button>`:`<button class="ghost" data-ev="${esc(p.id)}|${esc(v.id)}">${S.who?"Edit my review":"Edit this visit"}</button>`}</div></article>`).join("")}</div>`
  :`<div class="empty">No memories yet. When you go somewhere, tap “We went!” and it shows up here.</div>`}</main>`}
-const TITLES={home:"Kanethi",want:"Want to try",been:"Been there",mem:"Memories",avail:"Available",closed:"Closed down",spin:"Spin the food"};
+const TITLES={home:"Kanethi",want:"Wishlist",been:"Rated",mem:"Memories",avail:"Places",closed:"Closed down",spin:"Spin the food"};
 function renderNav(){const st=stats();
- $("navList").innerHTML=[["home","Home",""],["want","Want to try",st.want.length],["been","Been there",st.been.length],["mem","Memories",st.vs.length],["spin","Spin the food",""],["avail","Available",avList().length],["closed","Closed down",AV.filter(avClosed).length+S.places.filter(pClosed).length],["map","Map",""],["theme","Theme",""],["fb","Send feedback",""]]
+ $("navList").innerHTML=[["home","Home",""],["want","Wishlist",st.want.length],["been","Rated",st.been.length],["mem","Memories",st.vs.length],["spin","Spin the food",""],["avail","Places",avList().length],["closed","Closed down",AV.filter(avClosed).length+S.places.filter(pClosed).length],["map","Map",""],["theme","Theme",""],["fb","Send feedback",""]]
   .map(([k,l,n])=>`<button class="nav" data-nav="${k}" aria-current="${S.view===k}">${l}${n!==""?`<span>${n}</span>`:""}</button>`).join("")+`<div style="margin-top:18px;padding:12px 14px;border-top:1.5px solid var(--line)"><div class="meta">Using this phone as</div><b>${S.who?esc(S.names[S.who]):"—"}</b><br><button class="ghost" data-switchwho style="padding:0">Switch person</button></div>`}
 function render(){const keep=$("warn")?.innerHTML||"";
  document.body.dataset.view=S.view;$("view").innerHTML=S.view==="home"?home():S.view==="mem"?memView():S.view==="avail"?availView():S.view==="closed"?closedView():S.view==="spin"?spinView():listView(S.view);
@@ -867,9 +874,9 @@ const safeUrl=u=>/^https:\/\/[^\s"<>]+$/i.test(String(u||""))?String(u):"";
 const linkBtn=(href,label)=>`<a class="sec" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="${esc(href)}">${label}</a>`;
 function menuBtn(name,area,menu){const m=safeUrl(menu);return m?linkBtn(m,"Menu ↗"):linkBtn("https://www.google.com/search?q="+encodeURIComponent(name+" "+(area||"")+" Maldives menu"),"Find menu ↗")}
 S.at="";S.aa="";S.aq="";
-function availView(){return `<main><div id="warn"></div><h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:6px">Available</h1>
+function availView(){return `<main><div id="warn"></div><h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:6px">Places</h1>
  <p class="note" style="margin-bottom:14px">Food places from OpenStreetMap that aren't on your lists yet.</p>
- <input id="aq" type="search" class="f" style="border-radius:999px;margin-bottom:10px" placeholder="Search available places…" aria-label="Search available places" value="${esc(S.aq)}">
+ <input id="aq" type="search" class="f" style="border-radius:999px;margin-bottom:10px" placeholder="Search places…" aria-label="Search places" value="${esc(S.aq)}">
  <div class="tagrow" id="atRow"></div><div class="tagrow" id="aaRow"></div><div class="tagrow"><button class="tg" data-aopen aria-pressed="${!!S.openNow}">Open now</button><select id="acui" class="tg" aria-label="Cuisine"><option value="">All cuisines</option>${CUIS.map(c=>`<option value="${esc(c)}" ${S.cui===c?"selected":""}>${esc(cuiLabel(c))}</option>`).join("")}</select></div><div id="avBody"></div></main>`}
 function renderAvail(){if(S.view!=="avail"||!$("avBody"))return;
  $("atRow").innerHTML=[["","All types"],...Object.entries(TYPE)].map(([k,l])=>`<button class="tg" data-at="${k}" aria-pressed="${S.at===k}">${l}</button>`).join("");
@@ -917,7 +924,7 @@ function showNear(x,y,label){S.near={x,y,label};S.sel="near";S.trail=null;render
 function nearSheet(){const n=S.near;const L=nearbyList(n.x,n.y);
  return `<button class="x" data-unsel aria-label="Close">✕</button><div class="meta">Within a 5-minute walk</div><h3>Near ${esc(n.label)}</h3>
  <div class="rowlist">${L.length?L.slice(0,30).map(r=>{const nm=r.own?r.own.name:r.av.name,min=Math.max(1,Math.round(r.d/80));
-  return `<button class="ri" data-res="${r.own?esc(r.own.id):"av"+r.av.i}">${badge(nm)}<span class="grow">${esc(nm)}<small>${r.own?(r.own.status==="been"?"Been there":"Want to try"):TYPE[r.av.t]}${r.av&&ohState(r.av.oh).known?" · "+(ohState(r.av.oh).open?"Open":"Closed"):""}</small></span><span class="meta" style="white-space:nowrap">${min} min</span></button>`}).join(""):`<p class="note">Nothing within a 5-minute walk.</p>`}</div>`}
+  return `<button class="ri" data-res="${r.own?esc(r.own.id):"av"+r.av.i}">${badge(nm)}<span class="grow">${esc(nm)}<small>${r.own?(r.own.status==="been"?"Rated":"Wishlist"):TYPE[r.av.t]}${r.av&&ohState(r.av.oh).known?" · "+(ohState(r.av.oh).open?"Open":"Closed"):""}</small></span><span class="meta" style="white-space:nowrap">${min} min</span></button>`}).join(""):`<p class="note">Nothing within a 5-minute walk.</p>`}</div>`}
 async function locateMe(){
  const fallback=()=>{toast("Move the map to where you are");startPlacing("me")};
  if(!navigator.geolocation){fallback();return}
@@ -974,7 +981,7 @@ function closedSection(){const av=AV.filter(avClosed),own=S.places.filter(pClose
 
 function closedView(){const av=AV.filter(avClosed),own=S.places.filter(pClosed);
  return `<main><div id="warn"></div><h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:6px">Closed down</h1><p class="note" style="margin-bottom:14px">Places you've marked as shut. They're hidden from the map, search and Pick for us.</p>
- ${av.length||own.length?`<div class="alist">${own.map(p=>`<div class="arow">${badge(p.name)}<span class="grow"><b>${esc(p.name)}</b><small>${p.status==="been"?"Been there":"Want to try"} · ${esc(p.area||"")}</small></span><button class="sm sec" data-reopen="p|${esc(p.id)}">Reopen</button></div>`).join("")+av.map(a=>`<div class="arow">${badge(a.name,a.t)}<span class="grow"><b>${esc(a.name)}</b><small>${TYPE[a.t]} · ${esc(AREAS[hitArea(a.x,a.y)]||"")}${S.closed[avKey(a)]?.at?" · marked "+esc(new Date(S.closed[avKey(a)].at).toLocaleDateString(undefined,{day:"numeric",month:"short"})):""}</small></span><button class="sm sec" data-reopen="av|${esc(avKey(a))}">Reopen</button></div>`).join("")}</div>`:`<div class="empty">No closed places yet. Tap “Closed down?” on any place when it shuts.</div>`}</main>`}
+ ${av.length||own.length?`<div class="alist">${own.map(p=>`<div class="arow">${badge(p.name)}<span class="grow"><b>${esc(p.name)}</b><small>${p.status==="been"?"Rated":"Wishlist"} · ${esc(p.area||"")}</small></span><button class="sm sec" data-reopen="p|${esc(p.id)}">Reopen</button></div>`).join("")+av.map(a=>`<div class="arow">${badge(a.name,a.t)}<span class="grow"><b>${esc(a.name)}</b><small>${TYPE[a.t]} · ${esc(AREAS[hitArea(a.x,a.y)]||"")}${S.closed[avKey(a)]?.at?" · marked "+esc(new Date(S.closed[avKey(a)].at).toLocaleDateString(undefined,{day:"numeric",month:"short"})):""}</small></span><button class="sm sec" data-reopen="av|${esc(avKey(a))}">Reopen</button></div>`).join("")}</div>`:`<div class="empty">No closed places yet. Tap “Closed down?” on any place when it shuts.</div>`}</main>`}
 /* ---------- search → map reveal ---------- */
 function revealFrom(el){if(!el||!el.classList.contains("search")||matchMedia("(prefers-reduced-motion: reduce)").matches){S.popUntil=performance.now()+1400;drawPins();return}
  const from=el.getBoundingClientRect(),to=document.querySelector("#mvTop .sbox").getBoundingClientRect();
@@ -1218,18 +1225,18 @@ const dirLink=(name,area)=>`<a class="sec" style="display:inline-flex;align-item
 function renderResults(){const mine=S.places.filter(mapMatches).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
  const av=S.mq.trim()?avList().filter(a=>avVisible(a)&&avMatches(a)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,40):[];
  const row1=p=>`<button class="ri" data-res="${esc(p.id)}"><i class="dot" style="background:${colorOf(p)}"></i><span class="grow">${esc(p.name)}<small>${esc(p.area||"")}${p.status==="been"&&both(p)?" · ★ "+both(p).toFixed(1):""}${posOf(p)?"":" · not on map"}</small></span></button>`;
- const row2=a=>`<button class="ri" data-res="av${a.i}">${badge(a.name,a.t)}<span class="grow">${esc(a.name)}<small>${TYPE[a.t]} · ${esc(AREAS[hitArea(a.x,a.y)]||"")} · Available</small></span></button>`;
- $("mapList").innerHTML=(mine.length||av.length)?mine.map(row1).join("")+(av.length?`<div class="meta" style="padding:8px 12px 2px">Available</div>`+av.map(row2).join(""):"")
+ const row2=a=>`<button class="ri" data-res="av${a.i}">${badge(a.name,a.t)}<span class="grow">${esc(a.name)}<small>${TYPE[a.t]} · ${esc(AREAS[hitArea(a.x,a.y)]||"")} · Places</small></span></button>`;
+ $("mapList").innerHTML=(mine.length||av.length)?mine.map(row1).join("")+(av.length?`<div class="meta" style="padding:8px 12px 2px">Places</div>`+av.map(row2).join(""):"")
   :`<div style="padding:16px;text-align:center;color:var(--soft)">No places match “${esc(S.mq)}”.<br><br><button class="pri" data-addq>Add “${esc(S.mq)}”</button></div>`}
 function renderSheet(){const el=$("mapPop");if(!S.sel||S.placing){el.hidden=true;return}
  if(S.sel==="near"&&S.near){el.hidden=false;el.innerHTML=nearSheet();return}
  if(S.sel==="trail"&&S.trail){el.hidden=false;el.innerHTML=trailSheet();return}
  if(String(S.sel).startsWith("av")){const a=AV[+S.sel.slice(2)];if(!a){el.hidden=true;return}el.hidden=false;const ar=AREAS[hitArea(a.x,a.y)]||"";
-  el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${AVC[a.t]}"></i> ${TYPE[a.t]} · Available${ar?" · "+esc(ar):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(a.name,a.t,1)}<h3>${esc(a.name)}</h3></div>${a.desc?`<p style="margin:0;font-size:15px">${esc(a.desc)}</p>`:""}${a.approx?`<p class="note">We don't know exactly where this is yet. Add it to your wishlist and use Edit to drop a pin.</p>`:""}${hoursHtml(a)}
-  <div class="acts"><button class="pri" data-want="${a.i}">+ Want to try</button>${a.approx?"":`<button class="sec" data-near="av${a.i}">Nearby</button>`}<button class="sec" data-move="av|${a.i}">Move</button>${a.isMoved?`<button class="ghost" data-unmove="${a.i}">Reset spot</button>`:""}${dirLink(a.name,ar)}${menuBtn(a.name,ar,a.menu)}<button class="closebtn" data-closed="av|${a.i}">Closed down?</button><button class="ghost" data-fbplace="${esc(a.name)}">Report a problem</button></div>`;return}
+  el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${AVC[a.t]}"></i> ${TYPE[a.t]} · Places${ar?" · "+esc(ar):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(a.name,a.t,1)}<h3>${esc(a.name)}</h3></div>${a.desc?`<p style="margin:0;font-size:15px">${esc(a.desc)}</p>`:""}${a.approx?`<p class="note">We don't know exactly where this is yet. Add it to your wishlist and use Edit to drop a pin.</p>`:""}${hoursHtml(a)}
+  <div class="acts"><button class="pri" data-want="${a.i}">+ Wishlist</button>${a.approx?"":`<button class="sec" data-near="av${a.i}">Nearby</button>`}<button class="sec" data-move="av|${a.i}">Move</button>${a.isMoved?`<button class="ghost" data-unmove="${a.i}">Reset spot</button>`:""}${dirLink(a.name,ar)}${menuBtn(a.name,ar,a.menu)}<button class="closebtn" data-closed="av|${a.i}">Closed down?</button><button class="ghost" data-fbplace="${esc(a.name)}">Report a problem</button></div>`;return}
  const p=S.places.find(x=>x.id===S.sel);if(!p){el.hidden=true;return}el.hidden=false;
  const vs=visitsOf(p),dish=vs.find(v=>v.dish)?.dish;
- el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${colorOf(p)}"></i> ${isUsual(p)?"Our usual":p.status==="been"?"Been there":"Want to try"}${p.area?" · "+esc(p.area):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(p.name,null,1)}<h3>${esc(p.name)}</h3></div>${hoursHtml(osmFor(p))}
+ el.innerHTML=`<button class="x" data-unsel aria-label="Close">✕</button><div class="meta"><i class="dot" style="background:${colorOf(p)}"></i> ${isUsual(p)?"Our usual":p.status==="been"?"Rated":"Wishlist"}${p.area?" · "+esc(p.area):""}</div><div style="display:flex;gap:12px;align-items:center">${badge(p.name,null,1)}<h3>${esc(p.name)}</h3></div>${hoursHtml(osmFor(p))}
   ${p.status==="been"?`<div class="duo"><div class="rev"><b>${esc(S.names.a)}</b><span class="stars">${stars(Math.round(pAvg(p,"a")))}</span><div>${esc(vs[0]?.n?.a||"")}</div></div><div class="rev"><b>${esc(S.names.b)}</b><span class="stars">${stars(Math.round(pAvg(p,"b")))}</span><div>${esc(vs[0]?.n?.b||"")}</div></div></div>${dish?`<div class="meta">Order again: <strong style="color:var(--ink)">${esc(dish)}</strong></div>`:""}${picsHtml(vs.flatMap(v=>v.photos||[]).slice(0,8))}`:p.note?`<p style="margin:0">${esc(p.note)}</p>`:""}
   ${!posOf(p)?`<p class="note">Not on the map yet — tap Edit to set its location.</p>`:""}
   <div class="acts"><button class="pri" data-go="${esc(p.id)}">${p.status==="been"?"Went again":"We went!"}</button>${p.status==="been"?`<button class="sec" data-memof="${esc(p.id)}">Memories</button>`:""}<button class="sec" data-edit="${esc(p.id)}">Edit</button>${posOf(p)?`<button class="sec" data-near="${esc(p.id)}">Nearby</button>`:""}<button class="sec" data-move="p|${esc(p.id)}">Move</button>${dirLink(p.name,p.area)}${menuBtn(p.name,p.area,p.menu||(osmFor(p)||{}).menu)}<button class="closebtn" data-closed="p|${esc(p.id)}">Closed down?</button><button class="ghost" data-fbplace="${esc(p.name)}">Report a problem</button></div>`}
@@ -1241,7 +1248,7 @@ function selectPlace(id,fly=true){S.sel=id;let xy=null;
  showResults(false);renderMap();if(fly&&xy){const w=Math.min(M.w,420*M.cw/M.sw),k=w/M.cw,a=M.r*Math.PI/180,oy=M.sh*.18*k;flyTo(xy[0]+Math.sin(a)*oy,xy[1]+Math.cos(a)*oy,w)}}
 async function addWant(i){const a=AV[i];if(!a)return;const ar=AREAS[hitArea(a.x,a.y)]||"";
  const p={id:uid(),name:a.name,area:ar,note:a.desc||"",menu:a.menu||"",tags:[TAGOF[a.t]],status:"want",created:Date.now(),visits:[],pos:a.approx?null:{x:a.x,y:a.y,v:2}};
- S.sel=p.id;await put(p);toast("Added to Want to try");renderMap()}
+ S.sel=p.id;await put(p);toast("Added to the wishlist");renderMap()}
 function openMap(sel,focus){$("mapView").classList.add("open");document.body.style.overflow="hidden";if(!M.built)build();fit();S.sel=null;renderMap();
  if(sel)setTimeout(()=>selectPlace(sel),60);else if(focus){$("mq").focus()}}
 function closeMap(){$("mapView").classList.remove("open");document.body.style.overflow="";showResults(false);if(S.view==="home")render()}
@@ -1278,7 +1285,7 @@ $("fNames").addEventListener("submit",async e=>{e.preventDefault();const n={a:$(
 
 /* ---------- place dialog ---------- */
 function pinNote(){const k=S.draft&&hitArea(...S.draft);$("pPinNote").textContent=S.draft?"📍 Pinned"+(k?" in "+AREAS[k]:""):"No pin yet";$("pClear").hidden=!S.draft;$("pSet").textContent=S.draft?"Move pin":"Set on map"}
-function openPlace(p,name){S.edit=p||null;S.draft=p?.pos&&p.pos.v===2?[+p.pos.x,+p.pos.y]:null;$("dPlaceT").textContent=p?"Edit place":"Add a place";
+function openPlace(p,name){S.addThen=null;S.edit=p||null;S.draft=p?.pos&&p.pos.v===2?[+p.pos.x,+p.pos.y]:null;$("dPlaceT").textContent=p?"Edit place":"Add a place";
  $("pName").value=p?.name||name||"";$("pArea").value=p?.area||"";$("pNote").value=p?.note||"";$("pMenu").value=p?.menu||"";$("pDel").hidden=!p;$("pDel").dataset.sure="";$("pDel").textContent="Delete place";
  $("pTags").innerHTML=TAGS.map(t=>`<label><input type="checkbox" value="${esc(t)}" ${(p?.tags||[]).includes(t)?"checked":""}> ${esc(t)}</label>`).join("");
  pinNote();$("dPlace").showModal()}
@@ -1287,7 +1294,7 @@ $("pClear").addEventListener("click",()=>{S.draft=null;pinNote()});
 $("fPlace").addEventListener("submit",async e=>{e.preventDefault();
  const base=S.edit||{id:uid(),status:"want",created:Date.now(),visits:[]};
  const p={...base,name:$("pName").value.trim(),area:$("pArea").value.trim(),note:$("pNote").value.trim(),menu:$("pMenu").value.trim(),tags:[...$("pTags").querySelectorAll("input:checked")].map(i=>i.value),pos:S.draft?{x:+S.draft[0].toFixed(1),y:+S.draft[1].toFixed(1),v:2}:null};
- if(!p.name)return;$("dPlace").close();await put(p);toast(S.edit?"Saved":"Added to the wishlist")});
+ if(!p.name)return;$("dPlace").close();const then=!S.edit&&S.addThen;S.addThen=null;await put(p);if(!S.places.some(x=>x.id===p.id))S.places.push(p);if(then==="visit")openVisit(p);else toast(S.edit?"Saved":"Added to the wishlist")});
 $("pDel").addEventListener("click",async()=>{const b=$("pDel");
  if(b.dataset.sure){$("dPlace").close();if(S.sel===S.edit.id)S.sel=null;await del(S.edit.id);toast("Deleted")}else{b.dataset.sure="1";b.textContent="Tap again to delete"}});
 
@@ -1319,7 +1326,7 @@ $("fVisit").addEventListener("submit",async e=>{e.preventDefault();
  const visits=(fresh.visits||[]).filter(x=>x.id!==v.id).concat(v);
  btn.disabled=false;btn.textContent="Save visit";$("dVisit").close();
  const wasWant=p.status!=="been";if(wasWant&&S.pick===p.id)S.pick=null;
- await put({...fresh,status:"been",visits});toast(wasWant?"Moved to Been there 🎉":"Visit saved")});
+ await put({...fresh,status:"been",visits});toast(wasWant?"Moved to Rated 🎉":"Visit saved")});
 $("vDel").addEventListener("click",async()=>{const b=$("vDel");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete";return}
  const p=S.places.find(x=>x.id===S.visit.pid);$("dVisit").close();if(!p)return;
  const visits=(p.visits||[]).filter(x=>x.id!==S.visit.v.id);await put({...p,visits,status:visits.length?"been":"want"});toast("Visit deleted")});
@@ -1368,7 +1375,33 @@ document.addEventListener("click",e=>{
  else if("pick" in d){const pool=S.places.filter(p=>p.status!=="been"&&!pClosed(p)&&(!S.pickTag||(p.tags||[]).includes(S.pickTag)));
   if(!pool.length){toast(S.pickTag?"Nothing on the wishlist with that vibe":"Add some places to your wishlist first");return}
   let c=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&c.id===S.pick)c=pool.find(p=>p.id!==S.pick);S.pick=c.id;render()}});
-$("addTop").addEventListener("click",()=>openPlace());$("fab").addEventListener("click",()=>openPlace());
+/* ---------- add picker: choose from Places, or add a new one ---------- */
+S.pickKind="want";
+function openPick(kind){S.pickKind=kind;$("pickT").textContent=kind==="been"?"Add a rated place":"Add to the wishlist";
+ $("pickNote").textContent=kind==="been"?"Pick where you went, then rate it. Places on your wishlist are at the top.":"Pick a place to add to your wishlist.";
+ $("pickQ").value="";renderPick();$("dPick").showModal();if(matchMedia("(hover:hover)").matches)$("pickQ").focus()}
+function renderPick(){const q=$("pickQ").value.trim().toLowerCase();const hit=t=>!q||t.toLowerCase().includes(q);
+ const own=S.pickKind==="been"?S.places.filter(p=>p.status!=="been"&&hit(p.name+" "+(p.area||""))).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"})):[];
+ const av=avList().filter(a=>hit(a.name+" "+a.c.replace(/[_;]/g," "))).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
+ const MAX=150;const shown=av.slice(0,MAX);const lbl=S.pickKind==="been"?"Rate":"Add";
+ const row=(key,nm,sub,t)=>`<div class="arow" role="button" tabindex="0" data-pk="${key}" style="cursor:pointer">${badge(nm,t,1)}<span class="grow"><b>${esc(nm)}</b><small>${sub}</small></span><span class="sm pri" style="display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-weight:700">${lbl}</span></div>`;
+ let h="";
+ if(own.length)h+=`<div class="meta" style="padding:6px 4px">From your wishlist</div>`+own.map(p=>row("p:"+p.id,p.name,esc(p.area||"Wishlist"))).join("");
+ if(shown.length)h+=(own.length?`<div class="meta" style="padding:10px 4px 6px">Places</div>`:"")+shown.map(a=>row("a:"+a.i,a.name,`${TYPE[a.t]}${a.c?" · "+esc(cuiLabel(a.c.split(";")[0])):""} · ${esc(AREAS[hitArea(a.x,a.y)]||"")}`,a.t)).join("");
+ if(av.length>MAX)h+=`<p class="meta" style="padding:8px 4px">Showing ${MAX} of ${av.length}. Search to find more.</p>`;
+ if(!h)h=`<p class="note" style="padding:8px 4px">No places match${q?" “"+esc($("pickQ").value.trim())+"”":""}. Use “Add a new place” above.</p>`;
+ $("pickList").innerHTML=h}
+$("pickQ").addEventListener("input",renderPick);
+$("pickList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-pk]")){e.preventDefault();e.target.click()}});
+$("pickNew").addEventListener("click",()=>{const kind=S.pickKind,name=$("pickQ").value.trim();$("dPick").close();openPlace(null,name);S.addThen=kind==="been"?"visit":null});
+$("pickList").addEventListener("click",async e=>{const b=e.target.closest("[data-pk]");if(!b)return;const[t,id]=b.dataset.pk.split(":");$("dPick").close();
+ if(t==="p"){const p=S.places.find(x=>x.id===id);if(p)openVisit(p);return}
+ const a=AV[+id];if(!a)return;const ar=AREAS[hitArea(a.x,a.y)]||"";
+ const p={id:uid(),name:a.name,area:ar,note:a.desc||"",menu:a.menu||"",tags:[TAGOF[a.t]],status:"want",created:Date.now(),visits:[],pos:a.approx?null:{x:a.x,y:a.y,v:2}};
+ await put(p);if(!S.places.some(x=>x.id===p.id))S.places.push(p);
+ if(S.pickKind==="been")openVisit(p);else{toast("Added to the wishlist");renderAll()}});
+function addBtn(){if(S.view==="want"||S.view==="been")openPick(S.view);else openPlace()}
+$("addTop").addEventListener("click",addBtn);$("fab").addEventListener("click",addBtn);
 
 render();{let rem=false;try{rem=localStorage.getItem("fd-remember")==="1"}catch(e){}const h=(location.hash||"").replace("#","");if(!(rem&&S.who)&&!["her","him","girlfriend","boyfriend","gf","bf"].includes(h.toLowerCase()))showWelcome()}
 
@@ -1419,7 +1452,7 @@ Object.assign(WHEELPAL,{blue:["#2563eb","#93c5fd","#1e3a8a","#dbeafe","#60a5fa",
 Object.assign(WSTYLE,{scrap:"plate",blue:"plate",pink:"donut",quest:"pizza",pixel:"plate",capy:"donut"});
 S.bgs=S.bgs||{a:"",b:""};
 const COPY={
- quest:{"Our numbers":"Party stats","Can't decide?":"Random encounter","Top rated":"Hall of fame","Lately":"Recent battles","Want to try":"Wild finds","Been there":"Caught!","Memories":"Adventure log",
+ quest:{"Our numbers":"Party stats","Can't decide?":"Random encounter","Top rated":"Hall of fame","Lately":"Recent battles","Wishlist":"Wild finds","Rated":"Caught!","Memories":"Adventure log",
   hero:"Your food quest begins! Find every place in Malé and Hulhumalé, try it together, and rate it."},
  pixel:{"Our numbers":"Stats","Top rated":"High scores","Lately":"Save file","Can't decide?":"Random pick"},
  scrap:{"Our numbers":"Our little stats","Can't decide?":"Note to self: pick somewhere","Top rated":"Pinned favourites","Lately":"Recent pages","Memories":"Our scrapbook",
