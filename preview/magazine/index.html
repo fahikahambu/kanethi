@@ -234,7 +234,8 @@ body[data-view] main{position:relative}
 @media(max-width:760px){.spinwrap{grid-template-columns:1fr}}
 .pointer{border:0!important;width:auto;height:auto;right:auto;left:calc(88% - 10px);transform:translateY(-50%);transform-origin:0 50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));line-height:0}
 .pointer.flick{animation:flick .16s ease-out}@keyframes flick{40%{transform:translateY(-50%) rotate(-14deg)}}
-#wheel{width:88%!important;height:88%!important;margin-top:6%}
+#wheel{position:absolute;left:0;top:6%;width:88%!important;height:88%!important;margin:0}
+.wheelbox{height:auto;min-height:0;overflow:visible}
 .hub{left:44%!important;top:50%!important}
 .hub.go{animation:hubpulse .5s ease-in-out infinite alternate}@keyframes hubpulse{to{transform:translate(-50%,-50%) scale(1.08)}}
 .hub[data-style=donut]{background:var(--bg);box-shadow:inset 0 3px 8px rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.2);border-color:#fff}
@@ -1334,8 +1335,13 @@ try{const v=JSON.parse(localStorage.getItem("fd-spin")||"null");if(v&&Array.isAr
 const textOn=c=>{const h=c.replace("#","");const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return(r*299+g*587+b*114)/1000>150?"#2b1a14":"#fff"};
 S.spinMode="food";S.spinSrc="want";S.restE=[];
 const SPSRC=[["want","Wishlist"],["av","Places"],["been","Rated"],["all","All"]];
-function restAll(src){const w=S.places.filter(p=>p.status!=="been").map(p=>p.name),b=S.places.filter(p=>p.status==="been").map(p=>p.name),a=avList().map(x=>x.name);
- const L=src==="want"?w:src==="been"?b:src==="av"?a:[...w,...b,...a];return [...new Set(L.filter(Boolean))]}
+S.spinType="";S.spinArea="";
+function areaKey(s){s=String(s||"").toLowerCase();return /hulhum/.test(s)?"hul":/air|velana/.test(s)?"air":/mal/.test(s)?"male":""}
+function pType(p){const o=osmFor(p);if(o&&o.t)return o.t;const tg=(p.tags||[]).join(" ").toLowerCase();return /caf|coffee/.test(tg)?"c":/bake/.test(tg)?"b":/ice cream|gelato/.test(tg)?"i":/fast|burger|short eat/.test(tg)?"f":"r"}
+function restAll(src){const own=st=>S.places.filter(p=>!pClosed(p)&&(st==="been"?p.status==="been":p.status!=="been")).map(p=>{const xy=posOf(p);return{name:p.name,t:pType(p),ar:areaKey(p.area)||(xy?hitArea(xy[0],xy[1]):"")}});
+ const av=()=>avList().map(a=>({name:a.name,t:a.t,ar:hitArea(a.x,a.y)}));
+ const L=src==="want"?own("want"):src==="been"?own("been"):src==="av"?av():[...own("want"),...own("been"),...av()];
+ const seen=new Set();return L.filter(x=>x.name&&(!S.spinType||x.t===S.spinType)&&(!S.spinArea||x.ar===S.spinArea)&&!seen.has(x.name)&&seen.add(x.name)).map(x=>x.name)}
 function buildRest(){const all=restAll(S.spinSrc);S.restE=all.slice().sort(()=>Math.random()-.5);S.restTotal=all.length}
 function spinE(){return S.spinMode==="rest"?S.restE:S.spin.entries.filter(Boolean)}
 function spinView(){const rest=S.spinMode==="rest";if(rest&&!S.restE.length)buildRest();
@@ -1344,7 +1350,9 @@ function spinView(){const rest=S.spinMode==="rest";if(rest&&!S.restE.length)buil
  <div class="spinwrap"><div class="wheelcol"><div class="wheelbox"><div class="pointer" aria-hidden="true"></div><svg id="wheel" viewBox="-110 -110 220 220" role="button" tabindex="0" aria-label="Spin the wheel"></svg><button class="hub" id="spinBtn" type="button">SPIN</button></div>
  ${rest?`<div class="spinnow" id="spinNow" aria-live="off">${S.restE.length>48?"Tap the wheel to spin":""}</div>`:""}</div>
  <div class="spinside">${rest?`<div class="vlab" style="margin-bottom:8px">Spin from</div><div class="tagrow" style="margin:0 0 10px">${SPSRC.map(([k,l])=>`<button class="tg" type="button" data-spinsrc="${k}" aria-pressed="${S.spinSrc===k}">${l}</button>`).join("")}</div>
-  <p class="note" id="spinCount" style="margin:0 0 10px">All ${S.restE.length} place${S.restE.length===1?"":"s"} are on the wheel.</p>
+  <div class="vlab" style="margin-bottom:8px">Type</div><div class="tagrow" style="margin:0 0 10px"><button class="tg" type="button" data-spintype="" aria-pressed="${!S.spinType}">All types</button>${Object.entries(TYPE).map(([k,l])=>`<button class="tg" type="button" data-spintype="${k}" aria-pressed="${S.spinType===k}">${l}</button>`).join("")}</div>
+  <div class="vlab" style="margin-bottom:8px">Area</div><div class="tagrow" style="margin:0 0 10px"><button class="tg" type="button" data-spinarea="" aria-pressed="${!S.spinArea}">Anywhere</button><button class="tg" type="button" data-spinarea="male" aria-pressed="${S.spinArea==="male"}">Malé</button><button class="tg" type="button" data-spinarea="hul" aria-pressed="${S.spinArea==="hul"}">Hulhumalé</button></div>
+  <p class="note" id="spinCount" style="margin:0 0 10px">${S.restE.length?"All "+S.restE.length:"No"} place${S.restE.length===1?"":"s"} ${S.restE.length===1?"is":"are"} on the wheel.</p>
   <div class="acts"><button class="ghost" data-spinact="sound" id="sndBtn"></button></div>
   ${S.restE.length<=60?`<div class="tags" style="margin-top:10px">${S.restE.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}`
  :`<label>Food options <span class="meta" id="spinCount"></span><textarea class="f" id="spinText" rows="8" placeholder="One per line, e.g.&#10;Pizza&#10;Sushi&#10;Mas huni"></textarea></label>
@@ -1450,13 +1458,26 @@ function drawPins(){if(!pinsL)return;const k=K(),near=k<2.2,rr=(-M.r).toFixed(1)
  $("heatL").innerHTML=heatSvg();$("trailL").innerHTML=trailSvg();
  $("nearL").innerHTML=S.near&&S.sel==="near"?`<circle cx="${S.near.x}" cy="${S.near.y}" r="${WALK}" fill="var(--coral)" fill-opacity=".07" stroke="var(--coral)" stroke-width="${(2*k).toFixed(2)}" stroke-dasharray="${(6*k).toFixed(1)} ${(5*k).toFixed(1)}"/>`:"";
  $("meL").innerHTML=S.me?`<g transform="translate(${S.me[0]} ${S.me[1]}) scale(${k.toFixed(3)})"><circle r="18" fill="#3b82f6" opacity=".18"/><circle r="8" fill="#3b82f6" stroke="#fff" stroke-width="3"/></g>`:"";
+ const vis0=S.placing&&S.placing!=="move"?[]:S.places.filter(p=>p.id!==S.hideId&&!pClosed(p)&&S.mf[p.status==="been"?"been":"want"]);
+ const fan=new Map();let fanL="";
+ if(k<1.6){const pts=[];if((!S.placing||S.placing==="move")&&S.mf.avail)for(const a of avList()){if(avVisible(a)&&!a.approx&&S.hideId!=="av"+a.i)pts.push({key:"av"+a.i,x:a.x,y:a.y})}
+  for(const p of vis0){const xy=posOf(p);if(xy)pts.push({key:p.id,x:xy.x??xy[0],y:xy.y??xy[1]})}
+  const g=Math.max(3,14*k),cell=new Map(),ck=(x,y)=>Math.floor(x/g)+","+Math.floor(y/g);
+  pts.forEach((p,i)=>{const c=ck(p.x,p.y);(cell.get(c)||cell.set(c,[]).get(c)).push(i)});
+  const par=pts.map((_,i)=>i),fd=i=>par[i]===i?i:(par[i]=fd(par[i]));
+  pts.forEach((p,i)=>{const cx=Math.floor(p.x/g),cy=Math.floor(p.y/g);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const j of cell.get((cx+dx)+","+(cy+dy))||[]){if(j<=i)continue;const q=pts[j];if(Math.hypot(p.x-q.x,p.y-q.y)<g)par[fd(j)]=fd(i)}});
+  const grp=new Map();pts.forEach((p,i)=>{const r=fd(i);(grp.get(r)||grp.set(r,[]).get(r)).push(p)});
+  for(const G of grp.values()){if(G.length<2)continue;const n=G.length,mx=G.reduce((s,p)=>s+p.x,0)/n,my=G.reduce((s,p)=>s+p.y,0)/n,R=(26+5*n)*k;
+   G.sort((a,b)=>a.key<b.key?-1:1).forEach((p,i)=>{const t=-Math.PI/2+i/n*2*Math.PI,x=mx+R*Math.cos(t),y=my+R*Math.sin(t);fan.set(p.key,[x,y]);
+    fanL+=`<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-opacity=".35" stroke-width="${(1.5*k).toFixed(2)}"/>`});
+   fanL+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(4*k).toFixed(2)}" fill="var(--ink)" fill-opacity=".55" stroke="#fff" stroke-width="${(1.5*k).toFixed(2)}"/>`}}
  if((!S.placing||S.placing==="move")&&S.mf.avail){const showN=k<.9,r=(5*k).toFixed(2),sw=(1.6*k).toFixed(2),fs=(11*k).toFixed(2),hit=(14*k).toFixed(2);
-  for(const a of avList()){if(!avVisible(a)||a.approx||S.hideId==="av"+a.i)continue;const sel=S.sel==="av"+a.i,dim=S.mq&&!avMatches(a);
-   av+=`<g data-av="${a.i}"${dim?' opacity=".25"':""}><circle ${pop&&pi<80?`class="pp" style="animation-delay:${(pi++)*8}ms"`:""} cx="${a.x}" cy="${a.y}" r="${sel?(8*k).toFixed(2):r}" fill="${sel?"var(--coral)":AVC[a.t]||"#7c8a99"}" stroke="#fff" stroke-width="${sw}"/><circle cx="${a.x}" cy="${a.y}" r="${hit}" fill="transparent"/>${showN||sel?`<text transform="rotate(${rr} ${a.x} ${a.y})" x="${a.x}" y="${(a.y+10*k).toFixed(1)}" font-size="${fs}" text-anchor="middle" dominant-baseline="hanging" font-weight="700" fill="var(--ink)" stroke="var(--land)" stroke-width="${(3*k).toFixed(2)}" paint-order="stroke" font-family="Nunito Sans,sans-serif">${esc(a.name)}</text>`:""}</g>`}}
- $("avL").innerHTML=av;
+  for(const a of avList()){if(!avVisible(a)||a.approx||S.hideId==="av"+a.i)continue;const[ax,ay]=fan.get("av"+a.i)||[a.x,a.y];const sel=S.sel==="av"+a.i,dim=S.mq&&!avMatches(a);
+   av+=`<g data-av="${a.i}"${dim?' opacity=".25"':""}><circle ${pop&&pi<80?`class="pp" style="animation-delay:${(pi++)*8}ms"`:""} cx="${ax}" cy="${ay}" r="${sel?(8*k).toFixed(2):r}" fill="${sel?"var(--coral)":AVC[a.t]||"#7c8a99"}" stroke="#fff" stroke-width="${sw}"/><circle cx="${ax}" cy="${ay}" r="${hit}" fill="transparent"/>${showN||sel?`<text transform="rotate(${rr} ${ax} ${ay})" x="${ax}" y="${(ay+10*k).toFixed(1)}" font-size="${fs}" text-anchor="middle" dominant-baseline="hanging" font-weight="700" fill="var(--ink)" stroke="var(--land)" stroke-width="${(3*k).toFixed(2)}" paint-order="stroke" font-family="Nunito Sans,sans-serif">${esc(a.name)}</text>`:""}</g>`}}
+ $("avL").innerHTML=fanL+av;
  const vis=S.placing&&S.placing!=="move"?[]:S.places.filter(p=>p.id!==S.hideId&&!pClosed(p)&&S.mf[p.status==="been"?"been":"want"]);
  const order=vis.filter(p=>p.id!==S.sel).concat(vis.filter(p=>p.id===S.sel));
- pinsL.innerHTML=order.map(p=>pinG(p,k,{sel:p.id===S.sel,near,dim:S.mq&&!mapMatches(p)})).join("");if(pop)pinsL.querySelectorAll(".pin>g").forEach((g,i)=>{g.classList.add("pp");g.style.animationDelay=Math.min(600,150+i*50)+"ms"})}
+ pinsL.innerHTML=order.map(p=>pinG(p,k,{sel:p.id===S.sel,near,dim:S.mq&&!mapMatches(p),xy:fan.get(p.id)||null})).join("");if(pop)pinsL.querySelectorAll(".pin>g").forEach((g,i)=>{g.classList.add("pp");g.style.animationDelay=Math.min(600,150+i*50)+"ms"})}
 const ptrs=new Map();let moved=0,downT=null,last=null,raf2=0,pend=null;
 const rel=e=>{const r=$("stage").getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 $("stage").addEventListener("pointerdown",e=>{if(S.placing){const c=$("cross");c.classList.remove("drop");c.classList.add("lift")}$("stage").setPointerCapture(e.pointerId);ptrs.set(e.pointerId,rel(e));cancelAnimationFrame(flyR);
@@ -1661,6 +1682,8 @@ document.addEventListener("click",e=>{
  else if("aa" in d){S.aa=d.aa;renderAvail()}
  else if(d.spinmode){S.spinMode=d.spinmode;if(S.spinMode==="rest")buildRest();if(S.view==="spin")render();else go("spin")}
  else if(d.spinsrc){S.spinSrc=d.spinsrc;buildRest();render()}
+ else if(d.spintype!==undefined){S.spinType=d.spintype;buildRest();render()}
+ else if(d.spinarea!==undefined){S.spinArea=d.spinarea;buildRest();render()}
  else if(d.spinact==="reroll"){buildRest();render()}
  else if(d.info)openInfo(d.info,e);
  else if(d.hist)openHist(d.hist);
