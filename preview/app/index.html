@@ -419,6 +419,8 @@ body[data-view] main{position:relative}
 .vline textarea.vgrow{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:44px;padding:11px 0;outline:none;resize:none;overflow:hidden;line-height:1.4}
 .vline{align-items:flex-start!important}.vline>svg{margin-top:13px}
 .spmode button{font-size:14px}
+
+.wheelcol{min-width:0}.spinnow{text-align:center;margin-top:10px!important;font:800 clamp(20px,5vw,28px)/1.2 Gabarito,sans-serif;min-height:1.3em;margin:-4px 0 6px;color:var(--coral);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;1,9..144,400&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>/* shared preview tweaks (all layouts) */
@@ -1338,16 +1340,17 @@ S.spinMode="food";S.spinSrc="want";S.restE=[];
 const SPSRC=[["want","Wishlist"],["av","Places"],["been","Rated"],["all","All"]];
 function restAll(src){const w=S.places.filter(p=>p.status!=="been").map(p=>p.name),b=S.places.filter(p=>p.status==="been").map(p=>p.name),a=avList().map(x=>x.name);
  const L=src==="want"?w:src==="been"?b:src==="av"?a:[...w,...b,...a];return [...new Set(L.filter(Boolean))]}
-function buildRest(){const all=restAll(S.spinSrc);const sh=all.slice().sort(()=>Math.random()-.5);S.restE=sh.slice(0,24);S.restTotal=all.length}
+function buildRest(){const all=restAll(S.spinSrc);S.restE=all.slice().sort(()=>Math.random()-.5);S.restTotal=all.length}
 function spinE(){return S.spinMode==="rest"?S.restE:S.spin.entries.filter(Boolean)}
 function spinView(){const rest=S.spinMode==="rest";if(rest&&!S.restE.length)buildRest();
  return `<main><div id="warn"></div><div class="hseg spmode" role="tablist" style="max-width:420px;margin-bottom:14px"><button type="button" role="tab" data-spinmode="food" aria-selected="${!rest}">Spin the food</button><button type="button" role="tab" data-spinmode="rest" aria-selected="${rest}">Spin the restaurant</button></div>
  <h1 style="font-size:clamp(30px,5vw,44px);margin-bottom:6px">${rest?"Spin the restaurant":"Spin the food"}</h1><p class="note" style="margin-bottom:12px">${rest?"Can't pick a place? Tap the wheel.":"Can't decide? Tap the wheel."}</p>
- <div class="spinwrap"><div class="wheelbox"><div class="pointer" aria-hidden="true"></div><svg id="wheel" viewBox="-110 -110 220 220" role="button" tabindex="0" aria-label="Spin the wheel"></svg><button class="hub" id="spinBtn" type="button">SPIN</button></div>
+ <div class="spinwrap"><div class="wheelcol"><div class="wheelbox"><div class="pointer" aria-hidden="true"></div><svg id="wheel" viewBox="-110 -110 220 220" role="button" tabindex="0" aria-label="Spin the wheel"></svg><button class="hub" id="spinBtn" type="button">SPIN</button></div>
+ ${rest?`<div class="spinnow" id="spinNow" aria-live="off">${S.restE.length>48?"Tap the wheel to spin":""}</div>`:""}</div>
  <div class="spinside">${rest?`<div class="vlab" style="margin-bottom:8px">Spin from</div><div class="tagrow" style="margin:0 0 10px">${SPSRC.map(([k,l])=>`<button class="tg" type="button" data-spinsrc="${k}" aria-pressed="${S.spinSrc===k}">${l}</button>`).join("")}</div>
-  <p class="note" id="spinCount" style="margin:0 0 10px">${S.restTotal>S.restE.length?`${S.restE.length} picked at random from ${S.restTotal} places.`:`${S.restE.length} places on the wheel.`}</p>
-  <div class="acts">${S.restTotal>S.restE.length?`<button class="sec" data-spinact="reroll">New random set</button>`:""}<button class="ghost" data-spinact="sound" id="sndBtn"></button></div>
-  <div class="tags" style="margin-top:10px">${S.restE.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`
+  <p class="note" id="spinCount" style="margin:0 0 10px">All ${S.restE.length} place${S.restE.length===1?"":"s"} are on the wheel.</p>
+  <div class="acts"><button class="ghost" data-spinact="sound" id="sndBtn"></button></div>
+  ${S.restE.length<=60?`<div class="tags" style="margin-top:10px">${S.restE.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}`
  :`<label>Food options <span class="meta" id="spinCount"></span><textarea class="f" id="spinText" rows="8" placeholder="One per line, e.g.&#10;Pizza&#10;Sushi&#10;Mas huni"></textarea></label>
  <div class="acts"><button class="sec" data-spinact="shuffle">Shuffle</button><button class="sec" data-spinact="sort">Sort</button><button class="sec" data-spinact="wish">+ Wishlist places</button><button class="ghost" data-spinact="clear">Clear</button><button class="ghost" data-spinact="sound" id="sndBtn"></button></div>`}
  <div id="spinHist"></div></div></div></main>`}
@@ -1363,10 +1366,10 @@ function wheelSvg(){const E=spinE(),sk=S.who?skinOf(S.who):"lagoon",pal=WHEELPAL
  else if(st==="pizza"){s+=`<circle r="104" fill="#e3a04f"/><circle r="104" fill="none" stroke="#c97b2c" stroke-width="3"/>`;for(let i=0;i<28;i++){const t=i/28*Math.PI*2;s+=`<ellipse cx="${(97*Math.cos(t)).toFixed(1)}" cy="${(97*Math.sin(t)).toFixed(1)}" rx="2.2" ry="1.2" transform="rotate(${(t*180/Math.PI).toFixed(0)} ${(97*Math.cos(t)).toFixed(1)} ${(97*Math.sin(t)).toFixed(1)})" fill="#b9682a" opacity=".55"/>`}}
  else{s+=`<circle r="104" fill="${pal[1]}"/>`;const sc=["#fff","#ffd23f","#7ee0ff","#ff7aa8","#a0f07a"];for(let i=0;i<46;i++){const t=i/46*Math.PI*2+(i%3)*.05,rr=95+(i%2)*4;const x=(rr*Math.cos(t)).toFixed(1),y=(rr*Math.sin(t)).toFixed(1);s+=`<rect x="${x}" y="${y}" width="5" height="1.6" rx=".8" fill="${sc[i%5]}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`}}
  E.forEach((t,i)=>{const a0=i*a-Math.PI/2,a1=a0+a,c=pal[(i===n-1&&n>1&&i%pal.length===0)?2:i%pal.length];
-  s+=n===1?`<circle r="${R}" fill="${c}"/>`:`<path d="M0 0L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z" fill="${c}" stroke="${st==="pizza"?"#f6e2b3":"#fff"}" stroke-width="${st==="pizza"?1.6:.8}"/>`;
+  s+=n===1?`<circle r="${R}" fill="${c}"/>`:`<path d="M0 0L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z" fill="${c}" stroke="${n>60?"none":st==="pizza"?"#f6e2b3":"#fff"}" stroke-width="${st==="pizza"?1.6:.8}"/>`;
   const mid=(a0+a1)/2;
   if(st==="pizza"&&n<=16){for(const [rr,off] of [[R*.62,-.28],[R*.42,.22]]){const tt=mid+off*a;s+=`<circle cx="${(rr*Math.cos(tt)).toFixed(1)}" cy="${(rr*Math.sin(tt)).toFixed(1)}" r="${Math.min(6,40/n+1.5).toFixed(1)}" fill="#b23a2a" opacity=".35"/>`}}
-  const label=t.length>18?t.slice(0,17)+"…":t;
+  if(n>48)return;const label=t.length>18?t.slice(0,17)+"…":t;
   s+=`<text transform="rotate(${(mid*180/Math.PI).toFixed(2)}) translate(${(R-6).toFixed(1)} 0)" text-anchor="end" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="800" fill="${textOn(c)}" font-family="Nunito Sans,sans-serif" ${textOn(c)==="#fff"?'stroke="rgba(0,0,0,.25)" stroke-width=".6" paint-order="stroke"':""}>${esc(label)}</text>`});
  // inner glaze ring for donut / sauce ring for pizza
  if(st==="donut")s+=`<circle r="30" fill="${pal[2]}" opacity=".9"/>`;
@@ -1389,7 +1392,7 @@ function doSpin(){const E=spinE();if(S.spin.busy||E.length<2){if(E.length<2)toas
  const D=matchMedia("(prefers-reduced-motion: reduce)").matches?600:4800+Math.random()*1200,t0=performance.now();let lastSeg=-1;
  const ease=u=>u<.88?(1-Math.pow(1-u/.88,4))*(1+5/target):1+5/target-(5/target)*(1-Math.pow(1-(u-.88)/.12,2));$("spinBtn").classList.add("go");
  const step=t=>{const u=Math.min(1,(t-t0)/D),r=start+target*ease(u);S.spin.rot=r;const g=$("wheelRot");if(!g){S.spin.busy=false;return}g.setAttribute("transform",`rotate(${r.toFixed(2)})`);
-  const cur=Math.floor((((90-r)%360+360)%360)/seg);if(cur!==lastSeg){lastSeg=cur;tick();const pt=document.querySelector(".pointer");if(pt){pt.classList.remove("flick");void pt.offsetWidth;pt.classList.add("flick")}}
+  const cur=Math.floor((((90-r)%360+360)%360)/seg);if(cur!==lastSeg){lastSeg=cur;tick();const sn=$("spinNow");if(sn&&E.length>48)sn.textContent=E[cur]||"";const pt=document.querySelector(".pointer");if(pt){pt.classList.remove("flick");void pt.offsetWidth;pt.classList.add("flick")}}
   if(u<1)requestAnimationFrame(step);else{S.spin.busy=false;$("spinBtn").classList.remove("go");tick(880,.25);showWinner(E[win])}};requestAnimationFrame(step)}
 function showWinner(name){S.spin.hist.unshift(name);S.spin.lastWin=name;renderSpin();
  const m=S.places.find(p=>p.name.toLowerCase()===name.toLowerCase())||null,a=!m&&AV.find(x=>x.name.toLowerCase()===name.toLowerCase());
