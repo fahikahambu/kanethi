@@ -422,6 +422,15 @@ body[data-view] main{position:relative}
 .spmode button{font-size:14px}
 
 .wheelcol{min-width:0}.spinnow{text-align:center;margin-top:10px!important;font:800 clamp(20px,5vw,28px)/1.2 Gabarito,sans-serif;min-height:1.3em;margin:-4px 0 6px;color:var(--coral);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.vtabs{display:flex;gap:4px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:999px;padding:4px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs button{flex:1;min-height:38px;border-radius:999px;background:none;border:0;box-shadow:none;font-weight:800;font-size:14px;color:var(--soft);padding:0 10px;white-space:nowrap}
+.vtabs button[aria-selected=true]{background:var(--coral);color:#fff}
+.vpanel{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.vpanel.vin{animation:vin .28s cubic-bezier(.2,.9,.2,1)}@keyframes vin{from{opacity:0;transform:translateX(14px)}}
+.vpanel .duo{display:grid;gap:10px}
+@media(prefers-reduced-motion:reduce){.vpanel.vin{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;1,9..144,400&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>/* shared preview tweaks (all layouts) */
@@ -844,6 +853,13 @@ body[data-view] main{position:relative}
 :root[data-skin=phantom] .vline input{background:none!important;border:0}
 :root[data-skin=phantom].L-app .heroart{padding:0;background:none}
 :root[data-skin=phantom].L-app .heroart svg{max-height:none;width:100%}
+:root[data-skin=quest] .vtabs,:root[data-skin=pixel] .vtabs{border-radius:0}
+:root[data-skin=quest] .vtabs button,:root[data-skin=pixel] .vtabs button{border-radius:0;font-size:12px}
+:root[data-skin=quest] .vtabs button[aria-selected=true]{background:#2b2b3a}
+:root[data-skin=pixel] .vtabs button[aria-selected=true]{background:#0f380f;color:#d8e8a8}
+:root[data-skin=phantom] .vtabs button[aria-selected=true]{color:#121018}
+:root[data-skin=scrap] .vtabs button{font-family:var(--hand);font-size:19px}
+:root[data-skin=capy] .vtabs button[aria-selected=true]{background:#5a9e4b}
 </style>
 </head>
 <body>
@@ -922,19 +938,23 @@ body[data-view] main{position:relative}
  <div class="vhead"><div class="vart" aria-hidden="true"></div><button type="button" class="x vx" data-close aria-label="Close">✕</button><div class="vkick">Review</div><h2 id="dVisitT">We went!</h2>
   <label class="vdate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="sr">Date</span><input type="date" id="vDate" required></label></div>
  <div class="vbody">
- <div class="vcard vrate duo" id="vDuo">
+ <div class="vcard vrate"><div class="vtabs" role="tablist" aria-label="Review sections"><button type="button" role="tab" data-vtab="ov" aria-selected="true">Overall</button><button type="button" role="tab" data-vtab="sv" aria-selected="false">Service</button><button type="button" role="tab" data-vtab="fd" aria-selected="false">Food</button><button type="button" role="tab" data-vtab="ph" aria-selected="false">Photos</button></div>
+ <div class="vpanel" data-vpanel="ov"><div class="duo" id="vDuo">
   <div id="vColA" class="vcol"><label id="vLA" class="vlab">Rating</label><div class="rate big" id="rA"></div><div class="rword" id="rwA"></div><button type="button" class="vnb" data-vnote="A"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>Add a note about the place</span></button><textarea class="f vnote" id="vNA" enterkeyhint="enter" maxlength="1000" placeholder="Anything about the place in general…" aria-label="Note about the place" hidden></textarea></div>
   <div id="vColB" class="vcol"><label id="vLB" class="vlab">Rating</label><div class="rate big" id="rB"></div><div class="rword" id="rwB"></div><button type="button" class="vnb" data-vnote="B"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>Add a note about the place</span></button><textarea class="f vnote" id="vNB" enterkeyhint="enter" maxlength="1000" placeholder="Anything about the place in general…" aria-label="Note about the place" hidden></textarea></div>
- </div>
- <div id="vOther" class="vbubble" hidden></div>
- <div class="vlines">
+ </div><div id="vOther" class="vbubble" hidden></div></div>
+ <div class="vpanel" data-vpanel="sv" hidden><div class="duo" id="sDuo">
+  <div id="sColA" class="vcol"><label id="sLA" class="vlab">Service</label><div class="rate big" id="sA"></div><div class="rword" id="swA"></div><button type="button" class="vnb" data-vnote="SA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>Add a note about the service</span></button><textarea class="f vnote" id="vNSA" enterkeyhint="enter" maxlength="1000" placeholder="Staff, speed, how you were treated…" aria-label="Note about the service" hidden></textarea></div>
+  <div id="sColB" class="vcol"><label id="sLB" class="vlab">Service</label><div class="rate big" id="sB"></div><div class="rword" id="swB"></div><button type="button" class="vnb" data-vnote="SB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>Add a note about the service</span></button><textarea class="f vnote" id="vNSB" enterkeyhint="enter" maxlength="1000" placeholder="Staff, speed, how you were treated…" aria-label="Note about the service" hidden></textarea></div>
+ </div><div id="sOther" class="vbubble" hidden></div></div>
+ <div class="vpanel" data-vpanel="fd" hidden><div class="vlines">
   <label class="vline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.5 1-4 4-4 8h4"/></svg><span class="sr">Dish I tried</span><textarea id="vDish" rows="1" maxlength="300" placeholder="Dish I tried" enterkeyhint="enter" class="vgrow"></textarea></label>
   <label class="vline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span class="sr">Notes about that dish</span><textarea id="vDN" rows="1" maxlength="600" placeholder="Notes about that dish" enterkeyhint="enter" class="vgrow"></textarea></label>
- </div>
- <div class="vfield"><span class="vlab">Photos</span>
+ </div></div>
+ <div class="vpanel" data-vpanel="ph" hidden><div class="vfield">
   <div class="vph" id="vPh"><label class="vadd" id="vAdd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Add photos</span><input type="file" id="vPics" accept="image/*" multiple aria-label="Add photos"></label></div>
-  <p class="note" id="vPicNote" style="margin:4px 0 0"></p></div>
- </div>
+  <p class="note" id="vPicNote" style="margin:4px 0 0"></p></div></div>
+ </div></div>
  <div class="vfoot"><button type="button" class="ghost" id="vDel" hidden>Delete</button><button class="pri vsave" type="submit" id="vSave">Save review</button></div>
 </form></dialog>
 <dialog id="dHist" class="sheet2" aria-labelledby="histT"><div class="grab" role="button" tabindex="0" aria-label="Drag up for full screen, or tap to switch"><i></i></div><div id="histBody"></div></dialog>
@@ -1633,32 +1653,35 @@ function renderPh(){const ph=$("vPh");ph.querySelectorAll(".vth").forEach(x=>x.r
  S.newPics.forEach((f,i)=>{const u=URL.createObjectURL(f);add.insertAdjacentHTML("beforebegin",`<div class="vth"><img src="${u}" alt="New photo ${i+1}"><button type="button" class="vrm" data-rmpic="${i}" aria-label="Remove photo">✕</button></div>`)})}
 $("vPics").addEventListener("change",e=>{for(const f of e.target.files)if(S.newPics.length<12)S.newPics.push(f);e.target.value="";renderPh()});
 $("vPh").addEventListener("click",e=>{const b=e.target.closest("[data-rmpic]");if(!b)return;S.newPics.splice(+b.dataset.rmpic,1);renderPh()});
-function rateRow(k){const w=$(k==="a"?"rwA":"rwB");if(w){w.textContent=RWORD[S.rate[k]||0];w.classList.toggle("set",!!S.rate[k])}$(k==="a"?"rA":"rB").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${k}${n}" class="${n<=S.rate[k]?"on":""}" aria-label="${n} stars">★</button>`).join("")}
-function openVisit(p,v){S.visit={pid:p.id,v:v||null};S.rate={a:v?.r?.a||0,b:v?.r?.b||0};
+const RID={a:["rA","rwA"],b:["rB","rwB"],sa:["sA","swA"],sb:["sB","swB"]};const SWORD=["Tap a star","Poor service","Slow or so-so","Fine","Friendly and quick","Amazing service!"];
+function rateRow(k){const[rid,wid]=RID[k];const w=$(wid);if(w){w.textContent=(k[0]==="s"?SWORD:RWORD)[S.rate[k]||0];w.classList.toggle("set",!!S.rate[k])}$(rid).innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${k}${n}" class="${n<=S.rate[k]?"on":""}" aria-label="${n} stars">★</button>`).join("")}
+function openVisit(p,v){S.visit={pid:p.id,v:v||null};S.rate={a:v?.r?.a||0,b:v?.r?.b||0,sa:v?.s?.a||0,sb:v?.s?.b||0};
  $("dVisitT").textContent=v?"Edit visit — "+p.name:(p.status==="been"?"Went again to ":"We went to ")+p.name+"!";
- $("vDate").value=v?.date||new Date().toISOString().slice(0,10);$("vNA").value=v?.n?.a||"";$("vNB").value=v?.n?.b||"";
+ $("vDate").value=v?.date||new Date().toISOString().slice(0,10);$("vNA").value=v?.n?.a||"";$("vNB").value=v?.n?.b||"";$("vNSA").value=v?.sn?.a||"";$("vNSB").value=v?.sn?.b||"";
  {const me=S.who||"a";$("vDish").value=v?(v.dishes?(v.dishes[me]||""):(v.dish||"")):"";$("vDN").value=v?.dn?.[me]||""}
- for(const K of ["A","B"]){const t=$("vN"+K),bt=document.querySelector(`[data-vnote="${K}"]`);t.hidden=!t.value;bt.hidden=!!t.value}
+ for(const K of ["A","B","SA","SB"]){const t=$("vN"+K),bt=document.querySelector(`[data-vnote="${K}"]`);t.hidden=!t.value;bt.hidden=!!t.value}
  $("dVisit").classList.remove("full");$("vPics").value="";S.newPics=[];S.oldPics=(v?.photos||[]).slice();renderPh();$("vDel").hidden=!v;$("vDel").dataset.sure="";$("vDel").textContent="Delete visit";
  $("vLA").textContent=S.names.a+"'s rating";$("vLB").textContent=S.names.b+"'s rating";
  $("vPicNote").textContent=S.assets?"":"Photo uploads need edit access to this page.";
- $("vPics").disabled=!S.assets;rateRow("a");rateRow("b");
- const w=S.who,o=w==="a"?"b":"a";$("vColA").hidden=!!w&&w!=="a";$("vColB").hidden=!!w&&w!=="b";$("vDuo").style.gridTemplateColumns=w?"1fr":"";
+ $("vPics").disabled=!S.assets;rateRow("a");rateRow("b");rateRow("sa");rateRow("sb");vTab("ov");
+ const w=S.who,o=w==="a"?"b":"a";$("vColA").hidden=!!w&&w!=="a";$("vColB").hidden=!!w&&w!=="b";$("vDuo").style.gridTemplateColumns=w?"1fr":"";$("sColA").hidden=!!w&&w!=="a";$("sColB").hidden=!!w&&w!=="b";$("sDuo").style.gridTemplateColumns=w?"1fr":"";
+ $("sLA").textContent=S.names.a+"'s service rating";$("sLB").textContent=S.names.b+"'s service rating";
+ {const hs=w&&v&&(v.s?.[o]||v.sn?.[o]);$("sOther").hidden=!hs;if(hs)$("sOther").innerHTML=`<div class="vbh"><b>${esc(S.names[o])}</b><span class="stars">${stars(v.s?.[o])}</span></div>${v.sn?.[o]?`<p>${esc(v.sn[o])}</p>`:""}`;if(w)$("sL"+w.toUpperCase()).textContent="Service — "+S.names[w]}
  if(w){$("vL"+w.toUpperCase()).textContent="Your rating — "+S.names[w];
   const has=v&&(v.r?.[o]||v.n?.[o]);$("vOther").hidden=!has;if(has)$("vOther").innerHTML=`<div class="vbh"><b>${esc(S.names[o])}</b><span class="stars">${stars(v.r?.[o])}</span></div>${v.n?.[o]?`<p>${esc(v.n[o])}</p>`:""}${v.dishes?.[o]?`<p class="meta">Tried: <b>${esc(v.dishes[o])}</b>${v.dn?.[o]?" · "+esc(v.dn[o]):""}</p>`:""}`;
   $("dVisitT").textContent=v?(v.r?.[w]||v.n?.[w]?"Edit your review — ":"Add your review — ")+p.name:(p.status==="been"?"Went again to ":"We went to ")+p.name+"!";}
  else $("vOther").hidden=true;
  $("dVisit").showModal()}
-$("dVisit").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const k=b.dataset.r[0],n=+b.dataset.r.slice(1);S.rate[k]=S.rate[k]===n?0:n;rateRow(k);const st=$(k==="a"?"rA":"rB").children[n-1];if(st&&S.rate[k])st.classList.add("boing")});
+$("dVisit").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const k=b.dataset.r.slice(0,-1),n=+b.dataset.r.slice(-1);S.rate[k]=S.rate[k]===n?0:n;rateRow(k);const st=$(RID[k][0]).children[n-1];if(st&&S.rate[k])st.classList.add("boing")});
 $("fVisit").addEventListener("submit",async e=>{e.preventDefault();
  const p=S.places.find(x=>x.id===S.visit.pid);if(!p)return;const old=S.visit.v;
  const btn=$("vSave");btn.disabled=true;btn.textContent="Saving…";const ids=[];
  for(const f of S.newPics){try{const r=await S.assets.upload(f);ids.push(r.id)}catch(err){toast("A photo didn't upload")}}
  const fresh=S.places.find(x=>x.id===p.id)||p;const cur=old?((fresh.visits||[]).find(x=>x.id===old.id)||old):null;
- const mine={a:{r:S.rate.a,n:$("vNA").value.trim()},b:{r:S.rate.b,n:$("vNB").value.trim()}};
- const r={...(cur?.r||{})},n={...(cur?.n||{})};
- for(const k of (S.who?[S.who]:["a","b"])){r[k]=mine[k].r;n[k]=mine[k].n}
- const v={id:cur?.id||uid(),date:$("vDate").value,r,n,...(()=>{const me=S.who||"a",dishes={...(cur?.dishes||(cur?.dish?{[me]:cur.dish}:{}))},dn={...(cur?.dn||{})};dishes[me]=$("vDish").value.trim();dn[me]=$("vDN").value.trim();
+ const mine={a:{r:S.rate.a,n:$("vNA").value.trim(),s:S.rate.sa,sn:$("vNSA").value.trim()},b:{r:S.rate.b,n:$("vNB").value.trim(),s:S.rate.sb,sn:$("vNSB").value.trim()}};
+ const r={...(cur?.r||{})},n={...(cur?.n||{})},sv={...(cur?.s||{})},sn={...(cur?.sn||{})};
+ for(const k of (S.who?[S.who]:["a","b"])){r[k]=mine[k].r;n[k]=mine[k].n;sv[k]=mine[k].s;sn[k]=mine[k].sn}
+ const v={id:cur?.id||uid(),date:$("vDate").value,r,n,s:sv,sn,...(()=>{const me=S.who||"a",dishes={...(cur?.dishes||(cur?.dish?{[me]:cur.dish}:{}))},dn={...(cur?.dn||{})};dishes[me]=$("vDish").value.trim();dn[me]=$("vDN").value.trim();
   return{dishes,dn,dish:dishes[me]||dishes[me==="a"?"b":"a"]||""}})(),photos:[...(cur?.photos||[]),...ids]};
  const visits=(fresh.visits||[]).filter(x=>x.id!==v.id).concat(v);
  btn.disabled=false;btn.textContent="Save review";S.newPics=[];$("dVisit").close();
@@ -1721,6 +1744,8 @@ document.addEventListener("click",e=>{
   if(!pool.length){toast(S.pickTag?"Nothing on the wishlist with that vibe":"Add some places to your wishlist first");return}
   let c=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&c.id===S.pick)c=pool.find(p=>p.id!==S.pick);S.pick=c.id;render()}});
 /* ---------- review note reveal + sheet stretch (drag the top line) ---------- */
+function vTab(t){document.querySelectorAll("#dVisit [data-vtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vtab===t)));document.querySelectorAll("#dVisit [data-vpanel]").forEach(p=>{const on=p.dataset.vpanel===t;p.hidden=!on;if(on){p.classList.remove("vin");void p.offsetWidth;p.classList.add("vin")}})}
+$("dVisit").addEventListener("click",e=>{const b=e.target.closest("[data-vtab]");if(b)vTab(b.dataset.vtab)});
 function grow(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,240)+"px"}
 $("dVisit").addEventListener("input",e=>{if(e.target.classList.contains("vgrow"))grow(e.target)});
 $("dVisit").addEventListener("focusin",e=>{if(e.target.classList.contains("vgrow"))grow(e.target)});
@@ -1744,9 +1769,9 @@ function openHist(id,tab){const p=S.places.find(x=>x.id===id);if(!p)return;S.his
  const A=pAvg(p,"a"),B=pAvg(p,"b"),dishes=[...new Set(vs.map(v=>v.dish).filter(Boolean))];const first=vs[vs.length-1];
  const sum=`${vs.length===1?"You've been once":`You've been ${vs.length} times`}${first?.date?` since ${esc(fmtD(first.date))}`:""}.${A||B?` ${esc(S.names.a)} averages ${A?A.toFixed(1)+"★":"–"}, ${esc(S.names.b)} ${B?B.toFixed(1)+"★":"–"}.`:""}${dishes.length?` Go-to order: ${esc(dishes.slice(0,3).join(", "))}.`:""}`;
  const tabs=[["v","Visits"],["a",S.names.a],["b",S.names.b]];
- const person=k=>{const mine=vs.filter(v=>v.r?.[k]||v.n?.[k]);return mine.length?mine.map((v,i)=>`<div class="hrev stag" style="--i:${i}"><div class="row" style="justify-content:space-between"><span class="meta">${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</span><span class="stars">${stars(v.r?.[k])}</span></div>${v.n?.[k]?`<p>${esc(v.n[k])}</p>`:`<p class="note">No notes, just stars.</p>`}</div>`).join(""):`<p class="note">${esc(S.names[k])} hasn't reviewed this place yet.</p>`};
+ const person=k=>{const mine=vs.filter(v=>v.r?.[k]||v.n?.[k]);return mine.length?mine.map((v,i)=>`<div class="hrev stag" style="--i:${i}"><div class="row" style="justify-content:space-between"><span class="meta">${esc(fmtD(v.date))}${v.dish?" · "+esc(v.dish):""}</span><span class="stars">${stars(v.r?.[k])}</span></div>${v.n?.[k]?`<p>${esc(v.n[k])}</p>`:`<p class="note">No notes, just stars.</p>`}${v.s?.[k]||v.sn?.[k]?`<div class="meta">Service <span class="stars">${stars(v.s?.[k])}</span></div>${v.sn?.[k]?`<p>${esc(v.sn[k])}</p>`:""}`:""}</div>`).join(""):`<p class="note">${esc(S.names[k])} hasn't reviewed this place yet.</p>`};
  const visits=vs.map((v,i)=>`<div class="hvis stag" style="--i:${i}"><div class="hdot"></div><div class="hcard"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${esc(fmtD(v.date))}</b><div class="meta">${esc(verdict(v))}${v.dish?" · "+esc(v.dish):""}</div></div><button type="button" class="gear" data-ev="${esc(p.id)}|${esc(v.id)}" aria-label="Edit this visit">✎</button></div>
-  <div class="hpair"><div><span class="meta">${esc(S.names.a)}</span><span class="stars">${stars(v.r?.a)}</span>${v.n?.a?`<p>${esc(v.n.a)}</p>`:""}</div><div><span class="meta">${esc(S.names.b)}</span><span class="stars">${stars(v.r?.b)}</span>${v.n?.b?`<p>${esc(v.n.b)}</p>`:""}</div></div>${picsHtml(v.photos||[])}</div></div>`).join("");
+  <div class="hpair"><div><span class="meta">${esc(S.names.a)}</span><span class="stars">${stars(v.r?.a)}</span>${v.n?.a?`<p>${esc(v.n.a)}</p>`:""}${v.s?.a||v.sn?.a?`<span class="meta">Service <span class="stars">${stars(v.s?.a)}</span></span>${v.sn?.a?`<p>${esc(v.sn.a)}</p>`:""}`:""}</div><div><span class="meta">${esc(S.names.b)}</span><span class="stars">${stars(v.r?.b)}</span>${v.n?.b?`<p>${esc(v.n.b)}</p>`:""}${v.s?.b||v.sn?.b?`<span class="meta">Service <span class="stars">${stars(v.s?.b)}</span></span>${v.sn?.b?`<p>${esc(v.sn.b)}</p>`:""}`:""}</div></div>${picsHtml(v.photos||[])}</div></div>`).join("");
  $("histBody").innerHTML=`<div class="ihead"><button class="x" data-hclose aria-label="Close">✕</button>${badge(p.name,null,1)}<div class="vkick" style="margin-top:12px">History</div><h2 id="histT">${esc(p.name)}</h2>
   <div class="hstats"><div><b>${vs.length}</b><span>visit${vs.length===1?"":"s"}</span></div><div><b>${A?A.toFixed(1):"–"}</b><span>${esc(S.names.a)}</span></div><div><b>${B?B.toFixed(1):"–"}</b><span>${esc(S.names.b)}</span></div></div></div>
   <div class="ibody"><p class="hsum">${sum}</p>
