@@ -2,6 +2,18 @@
 // Key = the place name in lowercase with dashes (e.g. "Ast by Kavarna" -> "ast-by-kavarna").
 // logo: an image in the logos/ folder. color: badge background. menu: https link. aliases: other names it appears under.
 window.KANETHI_BRANDS = {
+  "merasa-dine-in": {
+    name: "Merasa Dine In",
+    color: "#571022",
+    logo: "logos/merasa-dine-in.png",
+    aliases: ["Merasa", "Merasa Coffee Club"]
+  },
+  "sauced-up-by-lucie-s": {
+    name: "Sauced Up by Lucie's",
+    color: "#000000",
+    logo: "logos/sauced-up-by-lucie-s.png",
+    aliases: ["Sauced Up", "Sauced Up by Lucies"]
+  },
   "auntie-anne-s": {
     name: "Auntie Anne's",
     color: "#0a1098",
